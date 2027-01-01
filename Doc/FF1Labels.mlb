@@ -28,65 +28,412 @@ NesMemory:4014:SpriteDma_4014:Writing $XX will upload 256 bytes of data from CPU
 NesMemory:4015:ApuStatus_4015:Read:\nIF-D NT21\nDMC interrupt (I), frame interrupt (F), DMC active (D), length counter > 0 (N/T/2/1)\n\nWrite:\n---D NT21\nEnable DMC (D), noise (N), triangle (T), and pulse channels (2/1)
 NesMemory:4016:Ctrl1_4016:Read (NES - input):\n---4 3210\nRead data from controller port #1.\n\nWrite:\n---- ---A\nOutput data (strobe) to both controllers.
 NesMemory:4017:Ctrl2_FrameCtr_4017:Read (NES - input):\n---4 3210\nRead data from controller port #2.\n\nWrite (Frame counter): MI-- ----\nMode (M, 0 = 4-step, 1 = 5-step), IRQ inhibit flag (I)
-NesMemory:A232:ApplyRegenToAllEnemies
-NesMemory:AD06:LoadOneCharacterIBStats
-NesMemory:B6C8:BtlMag_LoadEnemyDefenderStats
-NesPrgRom:301E0:lut_MagicData
+NesPrgRom:00000:OverworldTileProperties:Symbols.cs name lut_OWTileset.\nOriginal bank assignments in Symbols.cs\nBANK_OBJINFO=$00\nBANK_MAPMANPAL=$00\nBANK_OWINFO=$00\nBANK_SMINFO=$00\nBANK_TREASURE=$00\nBANK_TELEPORTINFO=$00\nBANK_STARTUPINFO=$00\nBANK_STARTINGSTATS=$00\nBANK_BACKDROPPAL=$00
+NesPrgRom:00100:OverworldTiles_TopLeft
+NesPrgRom:00180:OverworldTiles_TopRight
+NesPrgRom:00200:OverworldTiles_BottomLeft
+NesPrgRom:00280:OverworldTiles_BottomRight
+NesPrgRom:00300:OverworldTileAttributes
+NesPrgRom:00400:MapTileAttributes:Symbols.cs name lut_SMTilesetAttr.
+NesPrgRom:00800:MapTileProperties:Symbols.cs name lut_SMTilesetProp.
+NesPrgRom:01000:MapTileGraphics:Symbols.cs name lut_SMTilesetTSA.
+NesPrgRom:02000:MapPalettes:Symbols.cs name lut_SMPalettes.
+NesPrgRom:02C00:lut_EntrTele_X
+NesPrgRom:02C20:lut_EntrTele_Y
+NesPrgRom:02C40:lut_EntrTele_Map
+NesPrgRom:02C60:lut_ExitTele_X
+NesPrgRom:02C70:lut_ExitTele_Y
+NesPrgRom:02CC0:lut_Tilesets
+NesPrgRom:02E00:MapObjGfx:Symbols.cs name lut_MapObjGfx.
+NesPrgRom:02F00:NpcVisFlags:Symbols.cs name lut_InitGameFlags.
+NesPrgRom:03000:lut_InitUnsramFirstPage
+NesPrgRom:0301C:StartingGold
+NesPrgRom:03040:StartingStats:Symbols.cs name lut_ClassStartingStats.
+NesPrgRom:03100:lut_Treasure:TCITYPE_ITEMSTART=$00  TCITYPE_WEPSTART=$1C  TCITYPE_ARMSTART=$44\nTCITYPE_GPSTART=$6C
+NesPrgRom:03200:lut_BackdropPal
+NesPrgRom:03300:BattleBackdropAssignments:Symbols.cs name lut_BtlBackdrops.
+NesPrgRom:03380:LoadStartingStatsForClass
+NesPrgRom:03400:MapObjects:Symbols.cs name lut_MapObjects.
+NesPrgRom:03F90:ItemLookup
+NesPrgRom:04000:OverworldRowPointers:Symbols.cs name lut_OWPtrTbl.\nOriginal bank assignments in Symbols.cs\nBANK_OWMAP=$01
+NesPrgRom:04200:OverworldMapData
+NesPrgRom:07F40:MinimapDecompress
+NesPrgRom:07F8F:DoNextRow
+NesPrgRom:08000:OverworldPatternTable:Original bank assignments in Symbols.cs\nBANK_MAPCHR=$02
+NesPrgRom:0A200:lut_MapObjCHR
+NesPrgRom:0C000:MapTilesetCHR:Original bank assignments in Symbols.cs\nBANK_TILESETCHR=$03
+NesPrgRom:10000:Throw_DrawLabel_Jump:Optional Throw command jump table. The menu dispatcher at $8900 runs from RAM at $6E50.\nOriginal bank assignments in Symbols.cs\nBANK_STANDARDMAPS=$04
+NesPrgRom:10003:Throw_MenuA_Jump
+NesPrgRom:10006:Throw_AttackEntry_Jump
+NesPrgRom:10009:Throw_WalkGate_Jump
+NesPrgRom:1000C:Throw_AutoCrit_Jump
+NesPrgRom:1000F:Throw_AddCommand_Jump
+NesPrgRom:10012:Throw_AddCommand
+NesPrgRom:10014:Throw_AddCopy
+NesPrgRom:10048:Throw_DrawLabel
+NesPrgRom:1004A:Throw_CopyCurs
+NesPrgRom:1005E:Throw_MenuA
+NesPrgRom:10094:Throw_MenuRun
+NesPrgRom:100A8:Throw_MenuDeny
+NesPrgRom:100B2:Throw_MenuCancel
+NesPrgRom:100BB:Throw_MenuLeft
+NesPrgRom:100CC:Throw_Select
+NesPrgRom:100D4:Throw_SelectLoop
+NesPrgRom:1010B:Throw_SelectKeep
+NesPrgRom:10116:Throw_SelectRetarget
+NesPrgRom:1011C:Throw_SelectBack
+NesPrgRom:10122:Throw_SelectArmor
+NesPrgRom:1012B:Throw_SelectEmpty
+NesPrgRom:10134:Throw_Cannot
+NesPrgRom:10138:Throw_Say
+NesPrgRom:1013D:Throw_SayWait
+NesPrgRom:10148:Throw_AttackEntry
+NesPrgRom:10173:Throw_AttackDirect
+NesPrgRom:10187:Throw_WalkGate
+NesPrgRom:101AB:Throw_WalkNormal
+NesPrgRom:101B9:Throw_WalkThrow
+NesPrgRom:101EF:Throw_HandLoop
+NesPrgRom:1020A:Throw_FlyLoop
+NesPrgRom:1020C:Throw_FlyInner
+NesPrgRom:10224:Throw_FlyDone
+NesPrgRom:10257:Throw_Adjust
+NesPrgRom:1026D:Throw_AdjustMark
+NesPrgRom:10276:Throw_AdjustSlot
+NesPrgRom:102CF:Throw_AdjustNotEq
+NesPrgRom:102D7:Throw_AdjustId
+NesPrgRom:102E1:Throw_AdjustIdx
+NesPrgRom:1036B:Throw_AdjustAbort
+NesPrgRom:1036C:Throw_AutoCrit
+NesPrgRom:10383:Throw_SumCount
+NesPrgRom:1039B:Throw_SumBonus
+NesPrgRom:103A5:Throw_SumStore
+NesPrgRom:103A8:Throw_SumLoop
+NesPrgRom:103B0:Throw_SumAdd
+NesPrgRom:103C9:Throw_SumNext
+NesPrgRom:103D4:Throw_Remove
+NesPrgRom:103E4:Throw_RemoveHave
+NesPrgRom:103FD:Throw_RemoveByte
+NesPrgRom:1040B:Throw_RemoveSkip
+NesPrgRom:1040C:Throw_RemoveId
+NesPrgRom:10428:Throw_RemoveSpare
+NesPrgRom:10468:Throw_RemoveEq
+NesPrgRom:10503:Throw_RemovePlain
+NesPrgRom:10528:Throw_ClearSlot
+NesPrgRom:1052B:Throw_ClearChar
+NesPrgRom:10546:Throw_RemoveDone
+NesPrgRom:10547:Throw_Consider
+NesPrgRom:10565:Throw_ConsiderNo
+NesPrgRom:10566:Throw_Lookup
+NesPrgRom:10586:Throw_LookupCopy
+NesPrgRom:10591:Throw_ClampSub
+NesPrgRom:1059F:Throw_ClampSubOk
+NesPrgRom:105A0:Throw_ClampAdd
+NesPrgRom:105AC:Throw_ClampAddOk
+NesPrgRom:105AD:Throw_ClassHas
+NesPrgRom:105BA:Throw_ClassNo
+NesPrgRom:105BD:Throw_CopyMenu
+NesPrgRom:105BF:Throw_CopyMenuLoop
+NesPrgRom:105CB:Throw_CallItemBox
+NesPrgRom:105CD:Throw_CopyItem
+NesPrgRom:105DB:Throw_StubItem
+NesPrgRom:105E3:Throw_CallUndraw
+NesPrgRom:105E6:Throw_CopyUndraw
+NesPrgRom:105F5:Throw_StubUndraw
+NesPrgRom:105FD:Throw_CallItemMenu
+NesPrgRom:1060A:Throw_CallEnemyMenu
+NesPrgRom:10617:Throw_CallNothing
+NesPrgRom:10624:Throw_CallInput
+NesPrgRom:10631:Throw_CallClear
+NesPrgRom:1063E:Throw_CallWalk
+NesPrgRom:1064B:Throw_CallSprites
+NesPrgRom:10658:Throw_CallPose
+NesPrgRom:10665:Throw_CallNatural
+NesPrgRom:10674:Throw_CallPrep
+NesPrgRom:10683:Throw_SetupDest
+NesPrgRom:10693:Throw_DestIndex
+NesPrgRom:106AF:Throw_Dest6Ok
+NesPrgRom:106BF:Throw_Dest9
+NesPrgRom:106D2:Throw_Dest4
+NesPrgRom:106DB:Throw_Dest4Ok
+NesPrgRom:106EB:Throw_DestFiend
+NesPrgRom:106F6:Throw_FlyInit
+NesPrgRom:10708:Throw_FlyDxP
+NesPrgRom:1070A:Throw_FlyDxS
+NesPrgRom:10722:Throw_FlyDyP
+NesPrgRom:10724:Throw_FlyDyS
+NesPrgRom:10743:Throw_FlyYMaj
+NesPrgRom:10750:Throw_FlyPixel
+NesPrgRom:10762:Throw_FlyNeed
+NesPrgRom:107A3:Throw_FlyStepY
+NesPrgRom:107DD:Throw_FlyMoved
+NesPrgRom:107DF:Throw_CallRestorePal
+NesPrgRom:107F9:Throw_Far0C
+NesPrgRom:10800:Throw_FarCopy
+NesPrgRom:10813:Throw_FarStub
+NesPrgRom:10828:Throw_Return
+NesPrgRom:10858:Throw_Coords9
+NesPrgRom:1086A:Throw_Coords4
+NesPrgRom:10872:Throw_Coords6
+NesPrgRom:1087E:Throw_StrThrow
+NesPrgRom:10884:Throw_StrCant
+NesPrgRom:10890:Throw_StrCannot
+NesPrgRom:10900:Throw_MenuDispatcher
+NesPrgRom:10980:Throw_AllowedClasses
+NesPrgRom:1098C:Throw_UnarmedClasses
+NesPrgRom:10A00:Throw_WeaponStats
+NesPrgRom:1C000:EnemyPatternTables:Original bank assignments in Symbols.cs\nBANK_BATTLECHR=$07
+NesPrgRom:24000:ShopTilesets:Symbols.cs name lut_ShopCHR.\nOriginal bank assignments in Symbols.cs\nBANK_MINIMAP=$09\nBANK_MENUCHR=$09\nBANK_BTLCHR=$09
+NesPrgRom:24DE0:CustomGearIcons
+NesPrgRom:25000:lut_BatSprCHR
+NesPrgRom:26800:lut_BatObjCHR
+NesPrgRom:27000:lut_MinimapNT
+NesPrgRom:273C0:MinimapAttributes
+NesPrgRom:27400:MinimapEntrances:Quick minimap entrance data replaces the original decorative tiles.\nReplaces chr_MinimapDecor.
+NesPrgRom:27500:chr_MinimapSprite
+NesPrgRom:27520:lut_MinimapBGPal
+NesPrgRom:27700:chr_MinimapTitle
+NesPrgRom:27B00:Minimap_DrawTitleCHR
+NesPrgRom:27B4E:Minimap_PrepTitleCHR
+NesPrgRom:27B8A:lut_MinimapTitleCHRDest_lo
+NesPrgRom:27BB2:lut_MinimapTitleCHRDest_hi
+NesPrgRom:27C00:EnterMinimap
+NesPrgRom:27C55:Minimap_DrawDecorCHR
+NesPrgRom:27CA3:Minimap_PrepDecorCHR
+NesPrgRom:27CD9:lut_MinimapBitplane
+NesPrgRom:27CE9:lut_MinimapDecorCHRDest_lo
+NesPrgRom:27D19:lut_MinimapDecorCHRDest_hi
+NesPrgRom:27D49:MinimapFrame
+NesPrgRom:27D91:Minimap_DrawRows
+NesPrgRom:27DCD:Minimap_DrawSFX
+NesPrgRom:27DE7:Minimap_PrepRow
+NesPrgRom:27E30:DrawDungeonSprite
+NesPrgRom:27E54:Minimap_FillNTPal
+NesPrgRom:27F00:lut_MinimapSprCHR
+NesPrgRom:27F20:lut_MinimapBGPal_Original
+NesPrgRom:27F34:Minimap_YouAreHere
+NesPrgRom:27F80:lut_MinimapTileset
+NesPrgRom:2B600:EnemySkillTextPointers:Symbols.cs name lut_EnemyAttack.\nOriginal bank assignments in Symbols.cs\nBANK_DIALOGUE=$0A\nBANK_ITEMS=$0A
+NesPrgRom:2B634:EnemySkillText
+NesPrgRom:2B700:ItemTextPointers:Symbols.cs name lut_ItemNamePtrTbl.
+NesPrgRom:2B900:ItemText
+NesPrgRom:2B9BD:GearText
+NesPrgRom:2BE03:MagicNames:Original IDs from Symbols.cs. Randomizer settings can change these assignments.\nMG_START=$B0  MG_CURE=$B0  MG_HARM=$B1\nMG_FOG=$B2  MG_RUSE=$B3  MG_FIRE=$B4\nMG_SLEP=$B5  MG_LOCK=$B6  MG_LIT=$B7\nMG_LAMP=$B8  MG_MUTE=$B9  MG_ALIT=$BA\nMG_INVS=$BB  MG_ICE=$BC  MG_DARK=$BD\nMG_TMPR=$BE  MG_SLOW=$BF  MG_CUR2=$C0\nMG_HRM2=$C1  MG_AFIR=$C2  MG_HEAL=$C3\nMG_FIR2=$C4  MG_HOLD=$C5  MG_LIT2=$C6\nMG_LOK2=$C7  MG_PURE=$C8  MG_FEAR=$C9\nMG_AICE=$CA  MG_AMUT=$CB  MG_SLP2=$CC\nMG_FAST=$CD  MG_CONF=$CE  MG_ICE2=$CF\nMG_CUR3=$D0  MG_LIFE=$D1  MG_HRM3=$D2\nMG_HEL2=$D3  MG_FIR3=$D4  MG_BANE=$D5\nMG_WARP=$D6  MG_SLO2=$D7  MG_SOFT=$D8\nMG_EXIT=$D9  MG_FOG2=$DA  MG_INV2=$DB\nMG_LIT3=$DC  MG_RUB=$DD  MG_QAKE=$DE\nMG_STUN=$DF  MG_CUR4=$E0  MG_HRM4=$E1\nMG_ARUB=$E2  MG_HEL3=$E3  MG_ICE3=$E4\nMG_BRAK=$E5  MG_SABR=$E6  MG_BLND=$E7\nMG_LIF2=$E8  MG_FADE=$E9  MG_WALL=$EA\nMG_XFER=$EB  MG_NUKE=$EC  MG_STOP=$ED\nMG_ZAP=$EE  MG_XXXX=$EF
+NesPrgRom:2C000:lut_BattleDomains:Symbols.cs name lut_Domains.\nOriginal bank assignments in Symbols.cs\nBANK_BATTLE=$0B\nBANK_BTLDATA=$0B\nBANK_DOMAINS=$0B\nBANK_ENEMYNAMES=$0B\nBANK_BTLMESSAGES=$0B\nBANK_BRIDGEGFX=$0B\nBANK_EPILOGUEGFX=$0B
+NesPrgRom:2C400:lut_BattleFormations
+NesPrgRom:2CC00:lut_BattleRates
+NesPrgRom:2D2E0:data_FiendTSA
+NesPrgRom:2D420:data_ChaosTSA
+NesPrgRom:2D4E0:data_EnemyNames
+NesPrgRom:2D5E0:EnemyText
+NesPrgRom:2D9A8:DoCrossPageJump
+NesPrgRom:2D9B8:PrepBattleVarsAndEnterBattle
+NesPrgRom:2D9C3:PrepBattleBankReturn
+NesPrgRom:2D9E8:WriteAilment_PrepMagicPtr
+NesPrgRom:2DA00:PrepBattleVarsAndEnterBattle_L
+NesPrgRom:2DA03:BattleOver_ProcessResult_L
+NesPrgRom:2DA06:GetJoyInput
+NesPrgRom:2DA22:lut_RespondDelay
+NesPrgRom:2DA2A:ConvertOBStatsToIB
+NesPrgRom:2DA69:Shift6TAX
+NesPrgRom:2DA71:ConvertIBStatsToOB
+NesPrgRom:2DAA6:ConvertOBAilmentToIB
+NesPrgRom:2DAAD:ConvertIBAilmentToOB
+NesPrgRom:2DAB4:lut_AilmentObToIb
+NesPrgRom:2DAB8:lut_AilmentIbToOb
+NesPrgRom:2DAC0:BattleOver_ProcessResult
+NesPrgRom:2DAEB:BattleOver_Run
+NesPrgRom:2DAEE:BankSwitchExitBattle
+NesPrgRom:2DAF5:GameOver_Jump:Switch to bank $1B for game over and end-of-battle processing.
+NesPrgRom:2DB00:EndOfBattleWrapUp_Jump
+NesPrgRom:2DB0C:SetRunnability
+NesPrgRom:2DB40:SetArchipelagoEndingBit
+NesPrgRom:2DEFB:MultiplyXA_0Bduplicate
+NesPrgRom:2DF1D:RandAX_0Bduplicate
+NesPrgRom:2DF3B:DrawEOBCombatBox
+NesPrgRom:2DF57:RespondDelay_UndrawAllCombatBoxes
+NesPrgRom:2DF66:RespondDelay_0BversionNoSFX
+NesPrgRom:2DF78:WaitForAnyInput
+NesPrgRom:2DF86:BattleUpdateAudio_0BversionNoSFX
+NesPrgRom:2DF99:Battle_FlipAllChars
+NesPrgRom:2DFC4:Battle_FlipCharSprite
+NesPrgRom:2E00E:lut_EOBText
+NesPrgRom:2E03D:ChaosDeath_FadeNoise
+NesPrgRom:2E052:ChaosDeath
+NesPrgRom:2E12A:PrepareEnemyFormation
+NesPrgRom:2E17E:PrepareEnemyFormation_SmallLarge
+NesPrgRom:2E266:lut_FiendTSAPtrs
+NesPrgRom:2E26E:PrepareEnemyFormation_FiendChaos
+NesPrgRom:2E275:PrepareEnemyFormation_Fiend
+NesPrgRom:2E2B8:BtlTmp6_NextRow
+NesPrgRom:2E2C4:ApplyPalette_FiendChaos
+NesPrgRom:2E2E5:PrepareEnemyFormation_Chaos
+NesPrgRom:2E31E:FinalizeEnemyFormation_FiendChaos
+NesPrgRom:2E32F:PrepareEnemyFormation_Mix
+NesPrgRom:2E43A:DrawFormation_NonFiend
+NesPrgRom:2E44C:DrawFormation_9Small
+NesPrgRom:2E4E4:DrawFormation_4Large
+NesPrgRom:2E590:DrawFormation_Mix
+NesPrgRom:2E6EB:ReadAttributesFromPPU
+NesPrgRom:2E702:WriteAttributesToPPU
+NesPrgRom:2E71E:DrawSmallEnemy
+NesPrgRom:2E745:SetPpuAddr_BtlTmp
+NesPrgRom:2E750:BtlTmp_NextRow
+NesPrgRom:2E75E:DrawLargeEnemy
+NesPrgRom:2E785:Draw6TilesFromX
+NesPrgRom:2E78D:Draw4TilesFromX
+NesPrgRom:2E79E:lut_EnemyCountByBattleType
+NesPrgRom:2E7AA:lut_DrawFormation_NonFiend
+NesPrgRom:2E7B0:IncYBy8_0B
+NesPrgRom:2E7B1:IncYBy7_0B
+NesPrgRom:2E7B4:IncYBy4_0B
+NesPrgRom:2E7B9:WriteAttributes_ClearUnusedEnStats
+NesPrgRom:2E7E7:GetEnemyStatPtr_0Bduplicate
+NesPrgRom:2E800:data_EpilogueCHR
+NesPrgRom:2F000:data_EpilogueNT
+NesPrgRom:2F400:data_BridgeCHR
+NesPrgRom:2FC00:data_BridgeNT
+NesPrgRom:30000:lut_WeaponData:Symbols.cs name lut_Weapons.\nWPNID_XCALBUR=$27\nOriginal bank assignments in Symbols.cs\nBANK_EQUIPSTATS=$0C\nBANK_BTLPALETTES=$0C
+NesPrgRom:30140:lut_ArmorData:Symbols.cs name lut_Armor.
+NesPrgRom:301E0:lut_MagicData:MAGDATA_HITRATE=$00  MAGDATA_EFFECTIVITY=$01  MAGDATA_ELEMENT=$02\nMAGDATA_TARGET=$03  MAGDATA_EFFECT=$04  MAGDATA_GRAPHIC=$05\nMAGDATA_PALETTE=$06  MAGDATA_UNUSED=$07
+NesPrgRom:303F0:EnemySkills
 NesPrgRom:304C0:lut_MagicBattleMessages
+NesPrgRom:30520:data_EnemyStats:ENROMSTAT_EXP=$00  ENROMSTAT_GP=$02  ENROMSTAT_HPMAX=$04\nENROMSTAT_MORALE=$06  ENROMSTAT_AI=$07  ENROMSTAT_EVADE=$08\nENROMSTAT_ABSORB=$09  ENROMSTAT_NUMHITS=$0A  ENROMSTAT_HITRATE=$0B\nENROMSTAT_DAMAGE=$0C  ENROMSTAT_CRITRATE=$0D  ENROMSTAT_UNKNOWN_E=$0E\nENROMSTAT_ATTACKAIL=$0F  ENROMSTAT_CATEGORY=$10  ENROMSTAT_MAGDEF=$11\nENROMSTAT_ELEMWEAK=$12  ENROMSTAT_ELEMRESIST=$13
+NesPrgRom:30F20:lut_BattlePalettes
+NesPrgRom:31020:lut_EnemyAi
 NesPrgRom:312E0:ExitBattle
-NesPrgRom:31306:FinishBattlePrepAndFadeIn
+NesPrgRom:312F4:Retarget_Return
+NesPrgRom:31300:BankC_CrossBankJumpList:Symbols.cs name ExitBattle_L.
+NesPrgRom:31303:BattleFadeOutAndRestartGame_L
+NesPrgRom:31306:FinishBattlePrepAndFadeIn:Symbols.cs name FinishBattlePrepAndFadeIn_L.
+NesPrgRom:3132A:WaitFrames_BattleResult
+NesPrgRom:3133A:WaitFrames_BattleResult_RTS
 NesPrgRom:3133B:CheckForEndOfBattle
+NesPrgRom:31355:BattleFadeOutAndRestartGame
 NesPrgRom:3135D:SetCharacterBattleCommand
 NesPrgRom:3137A:UndoCharacterBattleCommand
 NesPrgRom:31393:@UndoPrevCharDrink
 NesPrgRom:313AD:@Done
+NesPrgRom:313AE:Battle_AfterFadeIn
 NesPrgRom:31420:BattleLogicLoop
+NesPrgRom:3142C:SetBattleRoundRNG
+NesPrgRom:31439:__GetCharacterBattleCommand_Backtrack_0
+NesPrgRom:3143E:__GetCharacterBattleCommand_Backtrack_1
+NesPrgRom:31443:__GetCharacterBattleCommand_Backtrack_2
 NesPrgRom:31452:BattleLogicLoop_DoCombat
-NesPrgRom:3145B:BackTrackBattleCommand
+NesPrgRom:3145B:BackTrackBattleCommand:Symbols.cs name BacktrackBattleCommand.
 NesPrgRom:31477:GetCharacterBattleCommand
 NesPrgRom:31496:InputCharacterBattleCommand
 NesPrgRom:314AF:CancelBattleAction
 NesPrgRom:314B8:Battle_MainMenu_APressed
+NesPrgRom:314C3:Throw_AddCommand_Hook
 NesPrgRom:314DE:lut_BattleSubMenu
 NesPrgRom:314E6:BattleSubMenu_Fight
 NesPrgRom:314F5:BattleSubMenu_Magic
 NesPrgRom:3153E:@NothingBox_MagicSubMenu
-NesPrgRom:315EC:BattleSubMenu_Drink
+NesPrgRom:3159D:Player_Target_Spell
+NesPrgRom:315EC:BattleSubMenu_Drink:Drink menu after the castable item targeting patch.
+NesPrgRom:31652:DrinkMenu_IsPlayerValid
 NesPrgRom:31663:BattleSubMenu_Item
 NesPrgRom:31673:@NothingBox
 NesPrgRom:316C6:@GetArmorSpell
 NesPrgRom:316D6:@GetSpellCast
 NesPrgRom:316FE:DoNothingMessageBox
 NesPrgRom:31711:GetPointerToMagicData
+NesPrgRom:31724:EnterBattlePrepareSprites
+NesPrgRom:31776:SetAllNaturalPose
+NesPrgRom:3178A:BattleUpdatePPU
+NesPrgRom:31799:BattleFrame
+NesPrgRom:317A7:BattleClearOAM
+NesPrgRom:317B2:BattleClearVariableSprite
 NesPrgRom:317C7:DoFrame_WithInput
+NesPrgRom:317E9:BattleDraw8x8Sprite
 NesPrgRom:3180C:UpdateSprites_BattleFrame
-NesPrgRom:31ADA:EnemyTargetMenu_4Large
-NesPrgRom:31B04:EnemyTargetMenu_Mix
+NesPrgRom:31910:DrawCharacter
+NesPrgRom:31998:Draw16x8SpriteRow
+NesPrgRom:319B4:DrawCharacter_DeadRow
+NesPrgRom:319D3:DrawCharacter_NextTile
+NesPrgRom:319E5:DrawWeaponGraphicRow
+NesPrgRom:31A2C:PrepAndGetBattleMainCommand:With Throw enabled, calls Throw_DrawLabel in bank $04.
+NesPrgRom:31A3A:SelectPlayerTarget
+NesPrgRom:31AA4:SelectEnemyTarget
+NesPrgRom:31AC5:lut_EnemyTargetMenuJumpTbl
+NesPrgRom:31ACF:EnemyTargetMenu_FiendChaos
+NesPrgRom:31ADA:EnemyTargetMenu_9Small
+NesPrgRom:31B04:EnemyTargetMenu_4Large
+NesPrgRom:31B2E:EnemyTargetMenu_Mix
 NesPrgRom:31B55:EnemyTargetMenu
 NesPrgRom:31BBB:BattleTarget_Down
 NesPrgRom:31BCB:BattleTarget_DownSub
+NesPrgRom:31BD9:BattleTarget_Up
 NesPrgRom:31BF8:MenuSelection_Item
 NesPrgRom:31C06:MenuSelection_Drink
 NesPrgRom:31C14:MenuSelection_Magic
 NesPrgRom:31C22:@MenuSelection_Magic
 NesPrgRom:31C2A:@MainLoop_SelectMagic
+NesPrgRom:31C9E:MagicMenu_CheckDPad
+NesPrgRom:31D0E:MenuSelection_2x4
+NesPrgRom:31DB2:SetNaturalPose
+NesPrgRom:31E01:CharWalkAnimationLeft
+NesPrgRom:31E06:CharWalkAnimationRight
+NesPrgRom:31E1C:CharacterWalkAnimation
+NesPrgRom:31E43:PlayFanfareAndCheer
+NesPrgRom:31E70:WalkForwardAndStrike:With Throw enabled, routes attack animation through bank $04.
+NesPrgRom:31ECB:UpdateSprites_TwoFrames
+NesPrgRom:31ED1:PrepAttackSprite_AFrame
+NesPrgRom:31ED6:__PrepAttackSprite_Magic_AFrame
+NesPrgRom:31EEF:__PrepAttackSprite_Weapon_AFrame
+NesPrgRom:31F15:PrepAttackSprite_BFrame
+NesPrgRom:31F4D:UpdateInputDelayCounter
+NesPrgRom:31F5D:lut_CharStatsPtrTable
+NesPrgRom:31F65:lut_IBCharStatsPtrTable
+NesPrgRom:31F6D:lut_CharMagicData
+NesPrgRom:31F75:lut_MainCombatBoxCursorPos
+NesPrgRom:31F85:lut_PlayerTargetCursorPos
+NesPrgRom:31F95:lut_Target9SmallCursorPos
+NesPrgRom:31FA7:lut_Target4LargeCursorPos
+NesPrgRom:31FAF:lut_TargetMixCursorPos
+NesPrgRom:31FBF:lut_MagicCursorPos
+NesPrgRom:31FD7:lut_ItemCursorPos
+NesPrgRom:31FE7:lut_DrinkCursorPos
+NesPrgRom:31FF7:lut_EnemyIndex9Small
+NesPrgRom:32000:lut_EnemyIndex4Large
+NesPrgRom:32004:lut_EnemyIndexMix
+NesPrgRom:3200C:lut_CharacterPoseTSA
+NesPrgRom:3202C:lut_WeaponSwingTSA
+NesPrgRom:3203C:lut_InBattleCharPaletteAssign
+NesPrgRom:32048:data_NothingText
+NesPrgRom:32051:DoMagicFlash
 NesPrgRom:3207C:BattleUpdateAudio
 NesPrgRom:32092:DrawPlayerAttackerCombatBox
 NesPrgRom:3209D:DrawBattleMessageCombatBox
 NesPrgRom:320A2:PrepareAndDrawSimpleCombatBox
+NesPrgRom:320CD:lut_UnformattedCombatBoxBuffer
 NesPrgRom:320D7:RespondDelay_ClearCombatBoxes
 NesPrgRom:320E6:RespondDelay
+NesPrgRom:320F8:lut_CharacterOAMOffset
 NesPrgRom:320FC:FlashCharacterSprite
 NesPrgRom:32145:PrepCharStatPointers
+NesPrgRom:3215C:lut_InitialTurnOrder
 NesPrgRom:32169:DoBattleRound
+NesPrgRom:321DA:DoBattleRound_RTS
 NesPrgRom:321DB:BattleTurnEnd_CheckForBattleEnd
+NesPrgRom:3220D:CheckForBattleEnd
+NesPrgRom:32232:ApplyRegenToAllEnemies
+NesPrgRom:322A6:ApplyEndOfRoundEffects
+NesPrgRom:322C3:ApplyPoisonToPlayer
+NesPrgRom:322D7:ImprovedPoison_Jump
+NesPrgRom:3232D:WalkForwardAndCastMagic
 NesPrgRom:32352:Battle_DoTurn
 NesPrgRom:32357:Battle_DoPlayerTurn
+NesPrgRom:323C6:DrinkMenu_UndoAll
 NesPrgRom:323D8:Battle_PlayerTryRun
 NesPrgRom:3242F:Battle_PlayerTryWakeup
+NesPrgRom:32481:Battle_PlayerTryUnstun
+NesPrgRom:324AA:CapXYAtFF
 NesPrgRom:324B2:ZeroXYIfNegative
 NesPrgRom:324BA:PlayerAttackEnemy_Physical
 NesPrgRom:32581:EnemyAttackPlayer_Physical
+NesPrgRom:3265A:ClearMathBufHighBytes
 NesPrgRom:3267B:DoPhysicalAttack
 NesPrgRom:3271D:@DefenderMobile
 NesPrgRom:32782:@PlayerAttackingEnemy
@@ -97,7 +444,38 @@ NesPrgRom:328C4:@NextHitIteration
 NesPrgRom:3293A:@OutputDamageBox
 NesPrgRom:32982:@DeathMsg
 NesPrgRom:32985:DoPhysicalAttack_Exit
+NesPrgRom:32988:PrintPlayerAilmentMessageFromAttack
+NesPrgRom:32A07:DrawBtlMsg_ClearCombatBoxes
+NesPrgRom:32A0D:DrawBtlMsg_ClearIt
+NesPrgRom:32A1B:YXDivideA
+NesPrgRom:32A2E:FormatHPForText
 NesPrgRom:32A50:DrawCharacterStatus
+NesPrgRom:32AFC:DrawStatusRow
+NesPrgRom:32B21:lut_CharStatusPPUAddr
+NesPrgRom:32B29:DoMiniFrame
+NesPrgRom:32B2F:UpdateVariablePalette
+NesPrgRom:32B50:DoFrame_UpdatePalette
+NesPrgRom:32B80:ResetUsePalette
+NesPrgRom:32B8C:BattleFadeIn
+NesPrgRom:32BC4:BattleFadeOut
+NesPrgRom:32BD8:FadeOutOneShade
+NesPrgRom:32BFC:Do3Frames_UpdatePalette
+NesPrgRom:32C05:GetPointerToWeaponData
+NesPrgRom:32C14:GetPointerToArmorData
+NesPrgRom:32C23:GetCharOBPointers
+NesPrgRom:32C3D:GetCharOBMagDataPointers
+NesPrgRom:32C57:SwapCharsForSorting
+NesPrgRom:32C80:SwapCharOBStats
+NesPrgRom:32C92:lut_AilmentWeight
+NesPrgRom:32C96:ReSortPartyByAilment
+NesPrgRom:32CE1:TransferByte
+NesPrgRom:32CF2:LoadAllCharacterIBStats:Weapon stats fix moves the party stat loader here.
+NesPrgRom:32D06:LoadOneCharacterIBStats
+NesPrgRom:32D21:LoadIBStatsNew_Jump
+NesPrgRom:32D2C:LoadBattleStatsReturn
+NesPrgRom:32D2E:Throw_MissGate
+NesPrgRom:32D3D:Throw_DamageInject
+NesPrgRom:32DC1:Throw_FightCommand
 NesPrgRom:32DEA:MathBuf_Compare
 NesPrgRom:32E09:MultiplyXA
 NesPrgRom:32E2B:DoDivision
@@ -107,15 +485,22 @@ NesPrgRom:32EAC:MathBuf_Sub16
 NesPrgRom:32EDD:MathBuf_Add
 NesPrgRom:32F0A:MathBuf_Sub
 NesPrgRom:32F3C:MathBuf_NZ
+NesPrgRom:32F4D:MathBuf_CopyXToY
+NesPrgRom:32F5D:DoubleXAndY
 NesPrgRom:32F64:LoadEnemyStats
 NesPrgRom:3300C:ClearAltMessageBuffer
+NesPrgRom:33022:ClearAllCombatBoxes
+NesPrgRom:3303C:RestoreAXY
 NesPrgRom:33042:RespondDelay_UndrawAllBut2Boxes
 NesPrgRom:3305E:DrawCombatBox_Attacker
 NesPrgRom:33074:DrawCombatBox_Attack
 NesPrgRom:330B4:DrawCombatBox_Defender
+NesPrgRom:330C7:DrawCombatBox_RestoreAXY
+NesPrgRom:330CD:DrawDamageCombatBox
+NesPrgRom:330F2:ShowAltBattleMessage:ALTBTLMSG_RUNAWAY=$00  ALTBTLMSG_PARALYZED_B=$01  ALTBTLMSG_SLEEPING=$02\nALTBTLMSG_SILENCED_1=$03  ALTBTLMSG_INEFFECTIVE=$04  ALTBTLMSG_CONFUSED=$05\nALTBTLMSG_SILENCED_2=$06  ALTBTLMSG_ASLEEP=$07  ALTBTLMSG_PARALYZED_A=$08\nALTBTLMSG_DARKNESS=$09  ALTBTLMSG_POISONED=$0A  ALTBTLMSG_BROKENTOPIECES=$0B\nALTBTLMSG_TERMINATED=$0C  ALTBTLMSG_CURED_1=$0D  ALTBTLMSG_BREAKSILENCE=$0E\nALTBTLMSG_WOKEUP=$0F  ALTBTLMSG_CURED_2=$10  ALTBTLMSG_SIGHTRECOVERED=$11\nALTBTLMSG_NEUTRALIZED=$12  ALTBTLMSG_INEFFECTIVENOW=$13  ALTBTLMSG_SLAIN=$14\nALTBTLMSG_NOTHINGHAPPENS=$15
 NesPrgRom:3313D:BtlMag_PrintMagicMessage
 NesPrgRom:33190:ApplyEnemyAilmentMask
-NesPrgRom:33197:Do_EnemyTurn
+NesPrgRom:33197:Do_EnemyTurn:Symbols.cs name Battle_DoEnemyTurn.
 NesPrgRom:331D4:Enemy_Asleep
 NesPrgRom:331FE:@PrintAndEnd
 NesPrgRom:33201:@EnemyActive
@@ -135,9 +520,9 @@ NesPrgRom:3335C:Battle_PrepareMagic
 NesPrgRom:3337F:@Ineffective
 NesPrgRom:3339C:SpellOk
 NesPrgRom:333B5:Player_DoItem
-NesPrgRom:333BD:Player_DoDrink
-NesPrgRom:333C5:Player_DoMagic
-NesPrgRom:333CA:Player_DoMagicEffect
+NesPrgRom:333BA:Player_DoItem_Cast:Items While Mute patch. Without it, Player_DoDrink is at $B3BD.
+NesPrgRom:333BE:Player_DoMagic:Mute fix moves Player_DoMagic from $B3C5 and Player_DoMagicEffect from $B3CA.
+NesPrgRom:333C3:Player_DoMagicEffect
 NesPrgRom:3340A:Battle_PlayerMagic_CastOnTarget
 NesPrgRom:33427:Battle_PlMag_TargetSelf
 NesPrgRom:33430:Battle_PlMag_IsPlayerValid
@@ -147,24 +532,56 @@ NesPrgRom:33453:@Loop
 NesPrgRom:3346F:@Next
 NesPrgRom:33480:Battle_PlMag_TargetOneEnemy
 NesPrgRom:33495:Battle_PlMag_TargetAllEnemies
+NesPrgRom:334BE:PrepEntityPtr_Enemy
+NesPrgRom:334D5:Enemy_DoMagicEffect
 NesPrgRom:3350E:Battle_EndMagicTurn
+NesPrgRom:33524:Battle_EnemyMagic_CastOnTarget
 NesPrgRom:3353D:TargetSelf
+NesPrgRom:33544:Battle_CastMagicOnSelf_Enemy
+NesPrgRom:3354D:Battle_CastMagicOnRandEnemy
+NesPrgRom:33563:Battle_CastMagicOnAllEnemies
+NesPrgRom:33593:Battle_CastMagicOnEnemy
+NesPrgRom:3359C:Battle_CastMagicOnRandomPlayer
 NesPrgRom:335AD:Battle_CastMagicOnPlayer
 NesPrgRom:335B0:Battle_CastMagicOnPlayer_NoLoad
 NesPrgRom:335B6:Battle_CastMagicOnAllPlayers
 NesPrgRom:335EB:PrepEntityPtr_Player
 NesPrgRom:33602:BtlMag_LoadPlayerDefenderStats
+NesPrgRom:33674:lut_IBCharStatsPtrTable_alt
+NesPrgRom:3367C:lut_CharStatsPtrTable_alt
 NesPrgRom:33684:PreparePlayerMagAttack
+NesPrgRom:336C8:BtlMag_LoadEnemyDefenderStats
+NesPrgRom:33730:PrepareEnemyMagAttack
+NesPrgRom:33757:BtlMag_SaveEnemyDefenderStats
 NesPrgRom:33790:BtlMag_SavePlayerDefenderStats
 NesPrgRom:337CD:BtlMag_PerformSpellEffect
 NesPrgRom:33803:@DoMagicEffect
 NesPrgRom:33807:@jumptable_MagicEffect
+NesPrgRom:3382D:BtlMag_PrepHitAndDamage
+NesPrgRom:33851:BtlMag_CalcElemHitChance
+NesPrgRom:33873:BtlMag_LoadBaseHitChance
+NesPrgRom:3387D:BtlMag_LoadBaseHitChance_RTS
+NesPrgRom:3387E:BtlMag_DidSpellConnect
 NesPrgRom:33885:BtlMag_MarkSpellConnected
+NesPrgRom:3388B:BtlMag_ZeroHitChance
 NesPrgRom:33894:Battle_ShowIneffective
+NesPrgRom:33899:BtlMag_Effect_Damage
 NesPrgRom:338DB:BtlMag_ApplyDamage
+NesPrgRom:338F9:PutEffectivityInDamageMathBuf
+NesPrgRom:33905:BtlMag_Effect_DamageUndead
+NesPrgRom:33929:BtlMag_DoStatPrep
+NesPrgRom:3392F:BtlMag_Effect_InflictAilment
+NesPrgRom:3394A:BtlMag_ApplyAilments
+NesPrgRom:3395E:BtlMag_Effect_Slow
+NesPrgRom:33978:BtlMag_Effect_Slow_RTS
+NesPrgRom:33979:BtlMag_Effect_LowerMorale
+NesPrgRom:33999:BtlMag_Effect_RecoverHP
+NesPrgRom:339C6:BtlMag_SetHPToMax
+NesPrgRom:339CD:BtlMag_Effect_CureAilment
+NesPrgRom:339E3:BtlMag_Effect_CureAil_RTS
 NesPrgRom:339E4:BtlMag_Effect_AbsorbUp
 NesPrgRom:339F4:BtlMag_Effect_ElemResist
-NesPrgRom:33A00:BtlMag_Effect_AttackUp
+NesPrgRom:33A00:BtlMag_IntPatch_Jump:Intelligence patch replaces BtlMag_Effect_AttackUp with a jump to bank $1C. Otherwise BtlMag_Effect_AttackUp starts here.
 NesPrgRom:33A10:BtlMag_Effect_Fast
 NesPrgRom:33A28:BtlMag_Effect_AttackUp2
 NesPrgRom:33A46:BtlMag_Effect_EvadeDown
@@ -181,18 +598,231 @@ NesPrgRom:33B9B:IncYBy8
 NesPrgRom:33B9F:IncYBy4
 NesPrgRom:33BA4:RebuildEnemyRoster
 NesPrgRom:33BC6:DoesEnemyXExist
+NesPrgRom:33BCC:ShouldAddEnemyToRoster
+NesPrgRom:33BEE:EraseEnemyGraphic
+NesPrgRom:33BFA:DoExplosionEffect
+NesPrgRom:33BFF:DrawEnemyEffect
+NesPrgRom:33C85:VBlank_SetPPUAddr
+NesPrgRom:33CA5:DrawExplosions_PreserveX
+NesPrgRom:33CB0:DrawEnemyEffect_9Small
+NesPrgRom:33CE2:EraseSmallEnemy
+NesPrgRom:33CF8:__DrawEnemyEffect_9Small_Exit
+NesPrgRom:33CFC:WriteAToPPU6Times
+NesPrgRom:33CFF:WriteAToPPU4Times
+NesPrgRom:33D02:WriteAToPPU2Times
+NesPrgRom:33D09:MoveDown1Row_UpdateAudio
+NesPrgRom:33D1C:lut_ExplosionCoords_9Small
+NesPrgRom:33D2E:DrawEnemyEffect_4Large
+NesPrgRom:33D82:DrawEnemyEffect_Mix
+NesPrgRom:33DD8:SwapBtlTmpBytes_Local
+NesPrgRom:33DDB:DrawExplosions
+NesPrgRom:33E1B:DrawExplosion_Frame
+NesPrgRom:33E68:Explosion_Write_0808
+NesPrgRom:33E7E:Explosion_Write_0088
+NesPrgRom:33E8C:IncYBy4_WriteToOam
+NesPrgRom:33E92:lut_EraseEnemyPPUAddress_9Small
+NesPrgRom:33EA4:lut_EraseEnemyPPUAddress_4Large
+NesPrgRom:33EAC:lut_EraseEnemyPPUAddress_Mix_Small
+NesPrgRom:33EB8:PlayBattleSFX
+NesPrgRom:33F13:UpdateBattleSFX
+NesPrgRom:33F26:UpdateBattleSFX_Square
+NesPrgRom:33F5E:UpdateBattleSFX_Noise
+NesPrgRom:33F8F:SwapBattleSFXBytes
+NesPrgRom:33FA4:data_BattleSoundEffects
+NesPrgRom:34000:lut_ScoreData_Original:Original bank assignments in Symbols.cs\nBANK_MUSIC=$0D\nBANK_ORBCHR=$0D\nBANK_ITEMPRICES=$0D\nBANK_MINIGAME=$0D\nBANK_BRIDGESCENE=$0D\nBANK_ENDINGSCENE=$0D\nBANK_INTROTEXT=$0D
+NesPrgRom:35DA0:MiniGame_ShufflePuzzle
+NesPrgRom:35E00:lut_MinigameCHR
+NesPrgRom:36000:data_TheEndDrawData
+NesPrgRom:36400:DrawFancyTheEndGraphic
+NesPrgRom:365E4:TheEnd_MoveAndSet
+NesPrgRom:365F4:TheEnd_EndVblank
+NesPrgRom:36604:TheEnd_MovePos
+NesPrgRom:36639:lut_TheEnd_AttrTable
+NesPrgRom:3664C:TheEnd_SetPixel
+NesPrgRom:36681:lut_TheEndPixelPosition_Ylo
+NesPrgRom:366D1:lut_TheEndPixelPosition_Yhi
+NesPrgRom:36721:lut_TheEndPixelPosition_X
+NesPrgRom:36771:lut_TheEndPixelMasks
+NesPrgRom:36779:lut_Bridge_LastPage
+NesPrgRom:3677A:lut_Ending_LastPage
+NesPrgRom:3677B:lut_StoryText:Story text and page pointers. Resource packs can change the page layout.
+NesPrgRom:36780:MiniGame_VertSlide
+NesPrgRom:36E10:EnterMiniGame
+NesPrgRom:36ECF:MiniGameLoop
+NesPrgRom:36F53:lut_MGDirection_Y
+NesPrgRom:36F57:lut_MGDirection_X
+NesPrgRom:36F5B:MiniGame_CheckVictory
+NesPrgRom:36FAB:ClearOAM_BankD
+NesPrgRom:36FB8:lut_PuzzleStart
+NesPrgRom:36FC8:MiniGame_ProcessInput
+NesPrgRom:37000:MenuCHR
+NesPrgRom:37099:MusicPlay_0D_Jump
+NesPrgRom:37600:lut_OrbCHR
+NesPrgRom:37800:EnterBridgeScene_L
+NesPrgRom:37803:EnterEndingScene
+NesPrgRom:37847:EnterBridgeScene
+NesPrgRom:37899:Story_FillSecAttrib
+NesPrgRom:378C4:Ending_StartPPU
+NesPrgRom:378CA:Bridge_StartPPU
+NesPrgRom:378CD:_Story_StartPPU
+NesPrgRom:378E3:Story_DoPage
+NesPrgRom:37911:Story_Wait
+NesPrgRom:3793F:Story_CloseShutters
+NesPrgRom:3798D:Story_OpenShutters
+NesPrgRom:379DB:Wait100Cycs
+NesPrgRom:379E2:WaitForShutterStart
+NesPrgRom:379F3:Bridge_LoadPalette
+NesPrgRom:379FF:Ending_LoadPalette
+NesPrgRom:37A0B:Story_DrawText
+NesPrgRom:37A18:__Nasir_CRC_High_Byte
+NesPrgRom:37A70:Story_EndFrame
+NesPrgRom:37A7F:lut_StorySecondaryAttrib
+NesPrgRom:37AA0:MiniGame_HorzSlide
+NesPrgRom:37B00:lut_CreditsText
+NesPrgRom:37C00:ItemPrices:Symbols.cs name lut_ItemPrices.
+NesPrgRom:37E00:DrawAllPuzzlePieces
+NesPrgRom:37E30:DrawPuzzlePiece
+NesPrgRom:37E9E:MiniGame_AnimateSlide
+NesPrgRom:37F00:lut_BridgeBGPal
+NesPrgRom:37F10:lut_EndingBGPal
+NesPrgRom:37F20:lut_IntroStoryText
+NesPrgRom:38000:lut_ShopStrings:Original bank assignments in Symbols.cs\nBANK_TALKTOOBJ=$0E\nBANK_MENUS=$0E\nBANK_TITLE=$0E\nBANK_INTRO=$0E\nBANK_PARTYGEN=$0E
+NesPrgRom:38300:lut_ShopData
+NesPrgRom:38302:ShopPointers
+NesPrgRom:38480:TitleScreen_Copyright
+NesPrgRom:384CA:IntroStory_Joy
+NesPrgRom:384DC:TitleScreen_Music
+NesPrgRom:38500:lut_MenuText
+NesPrgRom:38600:NewDrawMenuString
+NesPrgRom:38620:CharStatMenuStrings
+NesPrgRom:38D70:PrintCharStat
+NesPrgRom:38D83:PrintCharStat_MDEF
+NesPrgRom:38DE4:FixPrintCharStat
+NesPrgRom:38E44:PrintPrice
+NesPrgRom:38E4A:PrintGold
+NesPrgRom:38E5C:PrintNumber_1Digit
+NesPrgRom:38E66:PrintNumber_2Digit
+NesPrgRom:38E70:PrintNumber_3Digit
+NesPrgRom:38E7A:PrintNumber_4Digit
+NesPrgRom:38E84:PrintNumber_5Digit
+NesPrgRom:38E8E:PrintNumber_6Digit
+NesPrgRom:38E98:PrintNumber_Exit
+NesPrgRom:38E9F:TrimZeros_6Digits
+NesPrgRom:38EA9:TrimZeros_5Digits
+NesPrgRom:38EB3:TrimZeros_4Digits
+NesPrgRom:38EBD:TrimZeros_3Digits
+NesPrgRom:38EC7:TrimZeros_2Digits
+NesPrgRom:38ED1:TrimZeros_RTS
+NesPrgRom:38ED2:FormatNumber_6Digits
+NesPrgRom:38F15:FormatNumber_5Digits
+NesPrgRom:38F58:FormatNumber_4Digits
+NesPrgRom:38F89:FormatNumber_3Digits
+NesPrgRom:38FBA:FormatNumber_2Digits
+NesPrgRom:38FD1:lut_DecD6_hi
+NesPrgRom:38FDA:lut_DecD6_md
+NesPrgRom:38FE3:lut_DecD6_lo
+NesPrgRom:38FEC:lut_DecD5_hi
+NesPrgRom:38FF5:lut_DecD5_md
+NesPrgRom:38FFE:lut_DecD5_lo
+NesPrgRom:39007:lut_DecD4_md
+NesPrgRom:39010:lut_DecD4_lo
+NesPrgRom:39019:lut_DecD3_md
+NesPrgRom:39022:lut_DecD3_lo
+NesPrgRom:39079:CheckGameEventFlag_0E
+NesPrgRom:3907F:SetGameEventFlag_0E
+NesPrgRom:39088:ClearGameEventFlag_0E
+NesPrgRom:39091:IsObjectVisible_0E
+NesPrgRom:39096:HideThisMapObject_0E
+NesPrgRom:390A4:ShowMapObject_0E
+NesPrgRom:390C5:TalkBattle_0E
+NesPrgRom:390CC:TalkNormTeleport_0E
+NesPrgRom:390E0:UpgradedEquipMenu
+NesPrgRom:39100:ShopInfo_ArmorMenu
+NesPrgRom:39102:ShopInfo_DrawInfoForGear
+NesPrgRom:3910A:ShopInfo_EquipInfoLoop
+NesPrgRom:39123:ShopInfo_NothingThere
+NesPrgRom:39126:ShopInfo_UpgradedMagicMenu
+NesPrgRom:39273:HideMapObject_0E
+NesPrgRom:39300:ShopInfoPointers
 NesPrgRom:394E0:FinalizeOutput
+NesPrgRom:39500:BeforeShopFrame
+NesPrgRom:39527:ShopInfo_SpellShop
+NesPrgRom:3953E:ShopInfo_InLeftMenu
+NesPrgRom:39541:ShopInfo_GoToFrame
+NesPrgRom:39547:ShopInfo_ZeroOutVictory
+NesPrgRom:39556:ShopInfo_DrawOBSprite_Exit
+NesPrgRom:39557:ShopInfo_DrawOBSprite
+NesPrgRom:39575:ShopInfo_Crouched
+NesPrgRom:3957A:ShopInfo_Standing
+NesPrgRom:39583:ShopInfo_GoToDraw
+NesPrgRom:3958B:ShopInfo_CanLearnSpell
+NesPrgRom:395C3:ShopInfo_HasPermission
+NesPrgRom:395C5:ShopInfo_StorePose
+NesPrgRom:395D4:ShopInfo_IsEquipLegal
+NesPrgRom:39606:ShopInfo_IsArmor
+NesPrgRom:39618:ShopInfo_CompareResult
+NesPrgRom:39621:ShopInfo_CanEquip
+NesPrgRom:39626:ShopInfo_DrawInfo
+NesPrgRom:3963A:ShopInfo_Loop
+NesPrgRom:39643:ShopInfo_EraseWindow
+NesPrgRom:3964D:ShopInfo_LoadDimensions
+NesPrgRom:3965D:ShopInfo_NoInput
+NesPrgRom:3965E:ShopInfo_SharedDrawInfo
+NesPrgRom:39677:ShopInfo_LoTbl
+NesPrgRom:39684:ShopInfo_HiTbl
+NesPrgRom:3968E:ShopInfo_PtrLoaded
+NesPrgRom:396B0:ItemJumpTable
+NesPrgRom:396F8:UseItem_ExtendedPotion1:Effect depends on the extended consumable set.
+NesPrgRom:39748:UseItem_ExtendedPotion2:Effect depends on the extended consumable set.
+NesPrgRom:39850:DrawOrbFloor
+NesPrgRom:39915:EnterLineupMenu
+NesPrgRom:399DD:LineupMenu_UpdateJoy
+NesPrgRom:399FD:LUJoy_BPressed
+NesPrgRom:39A13:LUJoy_Exit
+NesPrgRom:39A14:LineupMenu_ProcessJoy
+NesPrgRom:39A88:LUMode_Exit
+NesPrgRom:39A89:LineupMenu_ProcessMode
+NesPrgRom:39AFB:LineupMenu_AnimStep
+NesPrgRom:39B2D:LineupMenu_DrawCursor
+NesPrgRom:39B3E:UnusedRoutine_9B3E
+NesPrgRom:39B54:LineupMenu_DrawCharSprites
+NesPrgRom:39B71:lut_LineupSlots
+NesPrgRom:39B91:DrawLineupMenuNames
+NesPrgRom:39BBD:LineupMenu_Finalize
+NesPrgRom:39C02:ClearNT
+NesPrgRom:39C2E:DrawCharacterName
+NesPrgRom:39C54:MenuWaitForBtn_WithBackOption
+NesPrgRom:39E00:PrintQuantity
 NesPrgRom:39E08:CheckForSpace
 NesPrgRom:39E17:IncreaseInventoryCount
 NesPrgRom:39E1B:ItemShop_QuantitySelect
 NesPrgRom:39E99:ItemShop_DrawShopBuyItemConfirm
 NesPrgRom:39EFF:ItemShop_CanAfford
 NesPrgRom:39F23:ItemShop_PayPrice
+NesPrgRom:39F48:NewCheckForSpace
+NesPrgRom:39F90:ItemShop_QuantityPrice
+NesPrgRom:3A0E0:MenuWaitForBtn_SFX_Status
+NesPrgRom:3A0EE:EnterIntroStory
+NesPrgRom:3A156:EnterTitleScreen
+NesPrgRom:3A219:IntroTitlePrepare
+NesPrgRom:3A238:TitleScreen_DrawRespondRate
+NesPrgRom:3A253:lut_TitleText_Continue
+NesPrgRom:3A25C:lut_TitleText_NewGame
+NesPrgRom:3A265:lut_TitleText_RespondRate
+NesPrgRom:3A272:lut_TitleCursor_Y
+NesPrgRom:3A274:IntroStory_MainLoop
+NesPrgRom:3A28C:IntroStory_AnimateBlock
+NesPrgRom:3A2A7:IntroStory_AnimateRow
+NesPrgRom:3A2DA:IntroStory_WriteAttr
+NesPrgRom:3A2F2:IntroStory_Frame
+NesPrgRom:3A320:lut_ShopEntryJump
+NesPrgRom:3A330:EnterShop_Jump
 NesPrgRom:3A33C:EnterShop
 NesPrgRom:3A357:MagicShop_Exit
 NesPrgRom:3A358:MagicShop_CancelPurchase
 NesPrgRom:3A360:EnterShop_Magic
 NesPrgRom:3A365:MagicShop_Loop
+NesPrgRom:3A38E:MagicShop_SelectCharacter
 NesPrgRom:3A39D:MagicShop_FinalizePurchase
 NesPrgRom:3A3AC:EquipShop_Cancel
 NesPrgRom:3A3B4:EnterShop_Equip
@@ -208,7 +838,7 @@ NesPrgRom:3A42C:ItemsForSale
 NesPrgRom:3A471:ItemShop_Exit
 NesPrgRom:3A472:ItemShop_CancelBuy
 NesPrgRom:3A47A:EnterShop_Caravan
-NesPrgRom:3A47C:Enter_ItemShop
+NesPrgRom:3A47C:Enter_ItemShop:Symbols.cs name EnterShop_Item.
 NesPrgRom:3A481:ItemShop_Loop
 NesPrgRom:3A4B2:ItemShop_CheckForSpace
 NesPrgRom:3A4BF:ItemShop_FinalizePurchase
@@ -217,7 +847,7 @@ NesPrgRom:3A4EB:Shop_CanAfford
 NesPrgRom:3A4FC:Check_Low
 NesPrgRom:3A504:No
 NesPrgRom:3A506:Yes
-NesPrgRom:3A508:Enter_Inn
+NesPrgRom:3A508:Enter_Inn:Symbols.cs name EnterShop_Inn.
 NesPrgRom:3A564:LoopOne
 NesPrgRom:3A57A:Inn_Exit
 NesPrgRom:3A58D:LoopTwo
@@ -231,7 +861,7 @@ NesPrgRom:3A62B:CheckWeapons
 NesPrgRom:3A649:CheckArmor
 NesPrgRom:3A667:FoundWeaponSlot
 NesPrgRom:3A678:FoundArmorSlot
-NesPrgRom:3A689:Inn_CanAfford
+NesPrgRom:3A689:Inn_CanAfford:Symbols.cs name InnClinic_CanAfford.
 NesPrgRom:3A69A:CheckLow
 NesPrgRom:3A6A2:CantAfford
 NesPrgRom:3A6AD:InnLoop
@@ -242,14 +872,14 @@ NesPrgRom:3A6F3:ClinicCharLoop
 NesPrgRom:3A716:NotDead
 NesPrgRom:3A727:ShopFrame
 NesPrgRom:3A743:ShopFrameNoCursor
-NesPrgRom:3A758:ShopFrame_ChkBtns
+NesPrgRom:3A758:ShopFrame_ChkBtns:Symbols.cs name _ShopFrame_CheckBtns.
 NesPrgRom:3A76A:CheckMovement
 NesPrgRom:3A778:DrawShop
 NesPrgRom:3A78D:AttribLoop
 NesPrgRom:3A7D1:LoadShopInventory
 NesPrgRom:3A7E1:ShopInvLoop
 NesPrgRom:3A7EF:DrawShopGoldBox
-NesPrgRom:3A806:EquipBuildSellBox
+NesPrgRom:3A806:EquipBuildSellBox:Symbols.cs name EquipMenu_BuildSellBox.
 NesPrgRom:3A814:Weapons
 NesPrgRom:3A81B:WeaponLoop
 NesPrgRom:3A82E:LoopBreak
@@ -264,7 +894,7 @@ NesPrgRom:3A8D3:ShopLoop_BuySellExit
 NesPrgRom:3A8E4:ShopLoop_CharNames
 NesPrgRom:3A907:CommonShopLoop_Cmd
 NesPrgRom:3A912:CommonShopLoop_List
-NesPrgRom:3A91A:CommonShopLoop_Main
+NesPrgRom:3A91A:CommonShopLoop_Main:Symbols.cs name _CommonShopLoop_Main.
 NesPrgRom:3A924:CommonShopLoop
 NesPrgRom:3A94E:Up
 NesPrgRom:3A95A:Down
@@ -272,6 +902,8 @@ NesPrgRom:3A965:MoveDone
 NesPrgRom:3A96A:B_Pressed
 NesPrgRom:3A96B:ButtonDone
 NesPrgRom:3A974:A_Pressed
+NesPrgRom:3A977:lut_ShopCurs_Cmd
+NesPrgRom:3A97F:lut_ShopCurs_List
 NesPrgRom:3A989:ShopSelectBuyMagic
 NesPrgRom:3A9EF:DrawShopCursor
 NesPrgRom:3A9FA:DrawShopPartySprites
@@ -284,26 +916,1423 @@ NesPrgRom:3AA65:DrawShopBuyItemConfirm
 NesPrgRom:3AA9B:DrawInnClinicConfirm
 NesPrgRom:3AAB4:DrawShopSellItemConfirm
 NesPrgRom:3AADF:MagicShop_AssertLearn
-NesPrgRom:72730:Relocated_AbsorbUp
+NesPrgRom:3AB69:SaveGame
+NesPrgRom:3ABD2:MenuFillPartyHP
+NesPrgRom:3ABF3:MenuRecoverPartyMP
+NesPrgRom:3AC38:lut_BIT
+NesPrgRom:3AC40:lut_ShopBox_X
+NesPrgRom:3AC45:lut_ShopBox_Y
+NesPrgRom:3AC4A:lut_ShopBox_Wd
+NesPrgRom:3AC4F:lut_ShopBox_Ht
+NesPrgRom:3AC54:lut_ShopkeepAdditive
+NesPrgRom:3AC5C:lut_ShopAttributes
+NesPrgRom:3AC9C:lut_ShopkeepImage
+NesPrgRom:3AD00:lut_MagicPermisPtr
+NesPrgRom:3AD18:MagicPermissions
+NesPrgRom:3AD78:lutMenuPalettes
+NesPrgRom:3AD84:PlaySFX_MenuSel
+NesPrgRom:3AD9D:PlaySFX_MenuMove
+NesPrgRom:3ADB3:EnterMainMenu
+NesPrgRom:3ADCD:ResumeMainMenu
+NesPrgRom:3ADE8:MainMenuLoop
+NesPrgRom:3AE71:MainMenuSubTarget
+NesPrgRom:3AE97:EnterMagicMenu
+NesPrgRom:3AEC0:MagicMenu_Loop
+NesPrgRom:3AEFA:MagicOutOfBattle
+NesPrgRom:3AF5C:UseMagic_CURE
+NesPrgRom:3AF64:UseMagic_CUR2
+NesPrgRom:3AF6C:UseMagic_CUR3
+NesPrgRom:3AF72:UseMagic_CureFamily
+NesPrgRom:3AF7C:CureFamily_Loop
+NesPrgRom:3AFA0:CureFamily_Cure4
+NesPrgRom:3AFAC:CureFamily_Redraw
+NesPrgRom:3AFB7:CureFamily_Exit
+NesPrgRom:3AFBA:CureFamily_CantUse
+NesPrgRom:3AFCC:UseMagic_CUR4
+NesPrgRom:3AFDC:UseMagic_HEAL
+NesPrgRom:3AFE5:UseMagic_HEL2
+NesPrgRom:3AFEE:UseMagic_HEL3
+NesPrgRom:3AFF5:UseMagic_HealFamily
+NesPrgRom:3B015:HealFamily_Exit
+NesPrgRom:3B018:UseMagic_LIFE
+NesPrgRom:3B047:UseMagic_LIF2
+NesPrgRom:3B07D:UseMagic_PURE
+NesPrgRom:3B085:UseMagic_PURE_Loop
+NesPrgRom:3B09E:UseMagic_PURE_Exit
+NesPrgRom:3B0A1:UseMagic_PURE_CantUse
+NesPrgRom:3B0A7:UseMagic_SOFT
+NesPrgRom:3B0D1:UseMagic_WARP
+NesPrgRom:3B0F2:UseMagic_EXIT
+NesPrgRom:3B0FF:UseMagic_DoEXIT
+NesPrgRom:3B102:UseMagic_GetRequiredMP
+NesPrgRom:3B11D:EnterItemMenu
+NesPrgRom:3B129:ResumeItemMenu
+NesPrgRom:3B148:ItemMenu_Loop
+NesPrgRom:3B1B3:UseItem_Bad
+NesPrgRom:3B1B6:UseItem_Crown
+NesPrgRom:3B1B8:UseItem_SetDesc
+NesPrgRom:3B1BE:UseItem_Crystal
+NesPrgRom:3B1C2:UseItem_Herb
+NesPrgRom:3B1C6:UseItem_Key
+NesPrgRom:3B1CA:UseItem_TNT
+NesPrgRom:3B1CE:UseItem_Adamant
+NesPrgRom:3B1D2:UseItem_Slab
+NesPrgRom:3B1D6:UseItem_Ruby
+NesPrgRom:3B1DA:UseItem_Chime
+NesPrgRom:3B1DE:UseItem_Tail
+NesPrgRom:3B1E2:UseItem_Cube
+NesPrgRom:3B1E6:UseItem_Oxyale
+NesPrgRom:3B1EA:UseItem_Canoe
+NesPrgRom:3B1EE:UseItem_Bottle
+NesPrgRom:3B20E:UseItem_Rod
+NesPrgRom:3B236:UseItem_Lute
+NesPrgRom:3B25F:UseItem_Floater
+NesPrgRom:3B284:UseItem_Tent:Etherizer repurposes Tent, Cabin and House to restore MP.
+NesPrgRom:3B289:UseItem_Cabin
+NesPrgRom:3B28E:UseItem_House
+NesPrgRom:3B290:UseItem_Ether
+NesPrgRom:3B2C8:MenuRecoverMP
+NesPrgRom:3B2E0:MenuSaveConfirm
+NesPrgRom:3B301:UseItem_Heal
+NesPrgRom:3B309:_UseItem_Heal_Loop
+NesPrgRom:3B32F:UseItem_Exit
+NesPrgRom:3B332:_UseItem_Heal_CantUse
+NesPrgRom:3B338:UseItem_Pure
+NesPrgRom:3B360:UseItem_Soft
+NesPrgRom:3B388:CureOBAilment
+NesPrgRom:3B3A0:ItemTargetMenuLoop
+NesPrgRom:3B3EE:DrawItemTargetCursor
+NesPrgRom:3B400:DrawItemTargetMenu
+NesPrgRom:3B4AD:EnterStatusMenu
+NesPrgRom:3B53F:MenuRecoverPartyHP
+NesPrgRom:3B556:MenuRecoverHP
+NesPrgRom:3B561:MenuRecoverHP_Abs
+NesPrgRom:3B579:_MenuRecoverHP_Done
+NesPrgRom:3B591:_MenuRecoverHP_Exit
+NesPrgRom:3B592:_MenuRecoverHP_CheckLow
+NesPrgRom:3B59C:_MenuRecoverHP_OverMax
+NesPrgRom:3B5AB:MoveItemMenuCurs_Exit
+NesPrgRom:3B5AC:MoveItemMenuCurs
+NesPrgRom:3B613:MenuWaitForBtn_SFX
+NesPrgRom:3B625:MenuWaitForBtn
+NesPrgRom:3B635:DrawMainMenuCharSprites
+NesPrgRom:3B65D:MenuFrame
+NesPrgRom:3B68C:MoveMainMenuSubCursor
+NesPrgRom:3B6AB:MoveCursorUpDown
+NesPrgRom:3B6DC:MoveMagicMenuCursor_Exit
+NesPrgRom:3B6DD:MoveMagicMenuCursor
+NesPrgRom:3B771:CloseDescBox_Sfx
+NesPrgRom:3B779:CloseDescBox
+NesPrgRom:3B780:TurnMenuScreenOn_ClearOAM
+NesPrgRom:3B783:TurnMenuScreenOn
+NesPrgRom:3B7A9:DrawMainMenuSubCursor
+NesPrgRom:3B7BA:DrawMainMenuCursor
+NesPrgRom:3B7C8:DrawItemMenuCursor
+NesPrgRom:3B7D9:lut_MainMenuSubCursor
+NesPrgRom:3B7E1:lut_MainMenuCursor_Y
+NesPrgRom:3B7E6:lut_ItemMenuCursor
+NesPrgRom:3B816:DrawMagicMenuCursor
+NesPrgRom:3B83A:DrawMainMenu
+NesPrgRom:3B86E:DrawMainMenuGoldBox
+NesPrgRom:3B878:DrawOrbBox
+NesPrgRom:3B8EF:DrawMainItemBox
+NesPrgRom:3B8F5:LoadMainItemBoxDims
+NesPrgRom:3B911:DrawMainMenuOptionBox
+NesPrgRom:3B91D:DrawItemTitleBox
+NesPrgRom:3B927:DrawItemDescBox_Fanfare
+NesPrgRom:3B92B:DrawItemDescBox
+NesPrgRom:3B938:DrawMenuString
+NesPrgRom:3B944:DrawMenuComplexString
+NesPrgRom:3B94D:EraseDescBox
+NesPrgRom:3B959:DrawCharMenuString
+NesPrgRom:3B95B:DrawCharMenuString_Len
+NesPrgRom:3B982:DrawMainMenuCharBoxBody
+NesPrgRom:3BA6D:DrawMagicMenuMainBox
+NesPrgRom:3BAA2:lut_MainItemBoxes
+NesPrgRom:3BACA:EnterEquipMenu
+NesPrgRom:3BB31:EquipMenu_TRADE
+NesPrgRom:3BB82:EquipMenu_EQUIP
+NesPrgRom:3BBBE:EquipMenu_DROP
+NesPrgRom:3BC0A:IsEquipLegal
+NesPrgRom:3BCB9:lut_ClassEquipBit
+NesPrgRom:3BCD1:lut_ArmorTypes
+NesPrgRom:3BCF9:EquipMenuFrame
+NesPrgRom:3BD42:MoveEquipMenuModeCurs
+NesPrgRom:3BD6E:MoveEquipMenuCurs
+NesPrgRom:3BD9D:CopyEquipToItemBox
+NesPrgRom:3BDC8:CopyEquipFromItemBox
+NesPrgRom:3BDF3:DrawEquipMenu
+NesPrgRom:3BEA4:DrawEquipMenuCursSecondary
+NesPrgRom:3BEB5:DrawEquipMenuCurs
+NesPrgRom:3BEBC:EquipMenuCurs_DoDraw
+NesPrgRom:3BEC6:lut_EquipMenuCurs
+NesPrgRom:3BEE6:DrawEquipMenuModeCurs
+NesPrgRom:3BEF7:UpdateEquipMenuModeAttrib
+NesPrgRom:3BF2E:SetPPUAddrTo_23aa
+NesPrgRom:3BF50:lut_WeaponPermissions
+NesPrgRom:3BFA0:lut_ArmorPermissions
+NesPrgRom:3C000:ExtendedGameStart:Randomizer initialization and tracking. The original fixed bank is now $1F.
+NesPrgRom:3C100:TrackStepsAndChests
+NesPrgRom:3C150:lut_MapmanPalettes
+NesPrgRom:3C1C0:LoadMapmanPalette
+NesPrgRom:3C200:UpdateJoy
+NesPrgRom:3C210:ReadJoypadData
+NesPrgRom:3C300:ProcessJoyButtons
+NesPrgRom:3C400:TrackBattleCount
+NesPrgRom:3C420:TrackAmbushAndStrikeFirst
+NesPrgRom:3C480:TrackRuns
+NesPrgRom:3C4B0:TrackPhysicalDamage
+NesPrgRom:3C500:TrackMagicDamage
+NesPrgRom:3C580:ReadBattleInput
+NesPrgRom:3C5D0:TrackPartyWipes
+NesPrgRom:3C600:TrackNothingHere
+NesPrgRom:3C61C:SelectMenuColor
+NesPrgRom:3C700:LoadBorderPalette
+NesPrgRom:3C740:DrawCommandMenu
+NesPrgRom:3C780:IsOnAnyBridge
+NesPrgRom:3C900:SeedAndFlagsText
+NesPrgRom:3C980:DrawSeedAndFlags
+NesPrgRom:3CA00:SetupBattleDrawMessageBuffer
+NesPrgRom:3CA20:BattleDrawMessageBuffer_0F
+NesPrgRom:3CA80:SetupBattleUndrawMessageBuffer
+NesPrgRom:3CAA0:BattleUndrawMessageBuffer
+NesPrgRom:3CAD0:CastableItemTargeting
+NesPrgRom:3CB00:ShiftStack
+NesPrgRom:3CB40:SkipNoneCharacters
+NesPrgRom:3CBB0:CheckNoneAilment
+NesPrgRom:3CBD0:CheckNoneBattleSprite
+NesPrgRom:3CBF0:Skip_Nones
+NesPrgRom:3CD00:SortInventory
+NesPrgRom:3D000:CountScalingItems
+NesPrgRom:3D0C0:ProgressiveScale_Divide
+NesPrgRom:3D100:ProgressiveScaling
+NesPrgRom:3D200:TeleportXYInRoom
+NesPrgRom:3D280:CriticalHitText
+NesPrgRom:3D290:CriticalHitsText
+NesPrgRom:3D2A0:DrawCritCount
+NesPrgRom:3D380:ResetCursorPalette
+NesPrgRom:3E000:CheckForTreasureSFX
+NesPrgRom:3E200:InitEncounterCounter:Optional walking encounter counter.
+NesPrgRom:3E240:CountEncounterStep
+NesPrgRom:3E24A:CountWalkingBattle
+NesPrgRom:3E280:ResetEncounterDigits
+NesPrgRom:3E2A0:LoadEncounterCounterTiles
+NesPrgRom:3E300:DrawEncounterCounter
+NesPrgRom:3E400:CounterDisplacedTiles
+NesPrgRom:3E440:CounterReplacementTiles
+NesPrgRom:3E480:CounterLuma
+NesPrgRom:3E500:CounterDigitTiles
+NesPrgRom:3F000:TeleportX:Symbols.cs name lut_NormTele_X.\nNORMTELE_SAVEDPRINCESS=$3F
+NesPrgRom:3F100:TeleportY:Symbols.cs name lut_NormTele_Y.
+NesPrgRom:3F200:TeleportMap:Symbols.cs name lut_NormTele_Map.
+NesPrgRom:40000:DialoguePointers:Symbols.cs name lut_DialoguePtrTbl.\nOriginal IDs from Symbols.cs. Randomizer settings can change these assignments.\nDLGID_NOTHING=$00  DLGID_DONTBEGREEDY=$3A  DLGID_TCGET=$F0\nDLGID_CANTCARRY=$F1  DLGID_EMPTYTC=$F2
+NesPrgRom:402A0:DialogueText
+NesPrgRom:44000:lut_MapObjTalkJumpTbl:Pointers to the generated NPC scripts in bank $11. Check this table for seed-specific addresses.\nOriginal IDs from Symbols.cs. Randomizer settings can change these assignments.\nOBJID_GARLAND=$02  OBJID_PRINCESS_1=$03  OBJID_BIKKE=$04\nOBJID_ELFPRINCE=$06  OBJID_ASTOS=$07  OBJID_NERRICK=$08\nOBJID_SMITH=$09  OBJID_MATOYA=$0A  OBJID_UNNE=$0B\nOBJID_VAMPIRE=$0C  OBJID_SARDA=$0D  OBJID_BAHAMUT=$0E\nOBJID_SUBENGINEER=$10  OBJID_PRINCESS_2=$12  OBJID_FAIRY=$13\nOBJID_TITAN=$14  OBJID_RODPLATE=$16  OBJID_LUTEPLATE=$17\nOBJID_SKYWAR_FIRST=$3A  OBJID_SKYWAR_LAST=$3E  OBJID_PIRATETERR_1=$3F\nOBJID_PIRATETERR_2=$40  OBJID_PIRATETERR_3=$41  OBJID_BAT=$57\nOBJID_BLACKORB=$CA
+NesPrgRom:44200:Talk_None:Default TalkRoutines layout. Script edits can shift subsequent entries.\nGenerated scripts replace these original routines from bank $0E\nTalk_CanoeSage, Talk_Chime, Talk_CubeBot\nTalk_CubeBotBad, Talk_ElfDoc, Talk_ElfPrince\nTalk_Fairy, Talk_Garland, Talk_KingConeria\nTalk_Matoya, Talk_Princess2, Talk_Sarda\nTalk_Smith, Talk_Unne, Talk_Unused\nTalk_Vampire, Talk_ifairship, Talk_ifbridge\nTalk_ifcanal, Talk_ifcanoe
+NesPrgRom:44201:Talk_norm
+NesPrgRom:44204:Talk_ifvis
+NesPrgRom:44211:Talk_ifitem
+NesPrgRom:44221:Talk_Invis
+NesPrgRom:44233:Talk_ifevent
+NesPrgRom:44240:Talk_GoBridge
+NesPrgRom:44252:Talk_4Orb
+NesPrgRom:44266:Talk_ifkeytnt
+NesPrgRom:44276:Talk_ifearthvamp
+NesPrgRom:44288:Talk_ifearthfire
+NesPrgRom:44298:Talk_Replace
+NesPrgRom:442A5:Talk_CoOGuy
+NesPrgRom:442AD:Talk_fight
+NesPrgRom:442C6:Talk_BlackOrb
+NesPrgRom:442E3:Talk_Princess1
+NesPrgRom:442F8:Talk_SubEng
+NesPrgRom:44308:Talk_Titan
+NesPrgRom:4431D:Talk_Bikke
+NesPrgRom:4435F:Talk_Nerrick
+NesPrgRom:4437F:Talk_Bahamut
+NesPrgRom:4439F:Talk_ElfDocUnne
+NesPrgRom:443BE:Talk_GiveItemOnFlag
+NesPrgRom:443E6:Talk_TradeItems
+NesPrgRom:44411:Talk_GiveItemOnItem
+NesPrgRom:44439:Talk_Astos
+NesPrgRom:4446E:Talk_kill
+NesPrgRom:44476:Talk_Chaos
+NesPrgRom:4447E:NoOW_Floater
+NesPrgRom:4448E:NoOW_Chime
+NesPrgRom:4449E:NoOW_Canoe
+NesPrgRom:444AE:NoOW_Nerrick
+NesPrgRom:444CE:Spooky_Unne
+NesPrgRom:444F4:Spooky_GiveOnFlag
+NesPrgRom:44529:Spooky_GiveOnItem
+NesPrgRom:4455E:Spooky_Bahamut
+NesPrgRom:44584:Spooky_Lich
+NesPrgRom:445A1:Talk_FightBranched
+NesPrgRom:44E80:InTalkBattle_Trap
+NesPrgRom:44E9B:CheckTrapOrGiveReward
+NesPrgRom:44F00:lut_ChestMonsters
+NesPrgRom:4501B:TalkToObject
+NesPrgRom:45079:CheckGameEventFlag
+NesPrgRom:4507F:SetGameEventFlag
+NesPrgRom:45088:ClearGameEventFlag
+NesPrgRom:45091:IsObjectVisible
+NesPrgRom:45096:HideThisMapObject
+NesPrgRom:450A4:ShowMapObject
+NesPrgRom:450C5:TalkBattle
+NesPrgRom:450CC:TalkNormTeleport
+NesPrgRom:45273:HideMapObject
+NesPrgRom:455AE:DoClassChange
+NesPrgRom:45600:InTalkBattleNoRun
+NesPrgRom:45618:InTalkReenterMap
+NesPrgRom:4563D:InTalkDialogueBox
+NesPrgRom:45643:SkipDialogueBox
+NesPrgRom:4564A:JumpThenSwapPRG
+NesPrgRom:459A0:DrawDialogueItemInfo
+NesPrgRom:45B00:ShopInfoWords
+NesPrgRom:45DD0:Promotion_ResetMP
+NesPrgRom:45DF0:PromotionTable
+NesPrgRom:45F10:Talk_GiveItem
+NesPrgRom:45F50:Talk_ClassChange_Jump
+NesPrgRom:46000:ShopInfoText
+NesPrgRom:47120:InTalkBattle
+NesPrgRom:47180:CheckCanTake
+NesPrgRom:47400:TreasureStacks
+NesPrgRom:47410:GiveReward:Reward handling varies with Archipelago and progressive XP chests.
+NesPrgRom:4748F:AddExpToParty
+NesPrgRom:474E5:SetDrawFlags
+NesPrgRom:474F1:DivideRewardBySurvivors_L
+NesPrgRom:47502:LvlUp_AwardAndUpdateExp_L
+NesPrgRom:47514:ProgressiveXPChests
+NesPrgRom:47600:TreasureJingle
+NesPrgRom:47700:ChestInfo
+NesPrgRom:47900:OpenTreasureChestInOrder:Progressive XP chests can use this space for the XP item order instead.
+NesPrgRom:47940:ReplaceOpenedChestTSA
+NesPrgRom:4798B:WrapOpenTreasureChest
+NesPrgRom:47A00:lut_MapObjTalkData
+NesPrgRom:47F00:TreasureChestOrder
+NesPrgRom:48000:MenuTileset
+NesPrgRom:48810:TrackerIcons
+NesPrgRom:48A00:CustomIcons
+NesPrgRom:48C40:TrackerMainMenuIcons
+NesPrgRom:48E00:FontTileset
+NesPrgRom:48F40:TrackerCheckboxes
+NesPrgRom:48F61:ShardIcon
+NesPrgRom:49000:AddIconsToShopBGCHR
+NesPrgRom:49020:AddIconsToSTMBGCHR
+NesPrgRom:49100:MenuText
+NesPrgRom:50000:StandardMapPointers:Symbols.cs name lut_SMPtrTbl.
+NesPrgRom:50080:StandardMapData
+NesPrgRom:64000:QuickMinimapCHR
+NesPrgRom:68600:RepeatedHealPotionUse
+NesPrgRom:6861D:UseItem_ExitLocal_1A
+NesPrgRom:68628:UsePureNewCode_1A
+NesPrgRom:68649:PureCantUse_1A
+NesPrgRom:68654:UseSoftNewCode_1A
+NesPrgRom:68675:SoftCantUse_1A
+NesPrgRom:68680:MenuWaitForBtn_SFX_1A
+NesPrgRom:6869A:CureOBAilment_1A
+NesPrgRom:686AB:AilmentSuccess_1A
+NesPrgRom:686B2:MenuRecoverHP_Abs_1A
+NesPrgRom:686CA:_MenuRecoverHP_Done_1A
+NesPrgRom:686E2:_MenuRecoverHP_Exit_1A
+NesPrgRom:686E3:_MenuRecoverHP_CheckLow_1A
+NesPrgRom:686ED:_MenuRecoverHP_OverMax_1A
+NesPrgRom:686FC:ClearNT_1A
+NesPrgRom:68728:DrawItemTargetMenu_1A
+NesPrgRom:687D5:TurnMenuScreenOn_ClearOAM_1A
+NesPrgRom:687D8:TurnMenuScreenOn_1A
+NesPrgRom:687FE:DrawMenuComplexString_1A
+NesPrgRom:68807:MenuFrame_1A
+NesPrgRom:68836:ItemTargetMenuLoop_1A
+NesPrgRom:68880:DrawItemTargetCursor_1A
+NesPrgRom:68893:PlaySFX_MenuMove_1A
+NesPrgRom:688A9:PlaySFX_MenuSel_1A
+NesPrgRom:6C000:GameOver:Battle results and level-up routines relocated from bank $0B.
+NesPrgRom:6C02F:EndOfBattleWrapUp
+NesPrgRom:6C0AA:data_BattleMessages_Raw
+NesPrgRom:6C3BA:data_BattleMessages:BTLMSG_HPUP=$01  BTLMSG_ASLEEP=$04  BTLMSG_SIGHTRECOVERED=$06\nBTLMSG_SILENCED=$07  BTLMSG_DARKNESS=$09  BTLMSG_NEUTRALIZED=$0E\nBTLMSG_BREAKSILENCE=$11  BTLMSG_CONFUSED=$13  BTLMSG_POISONED=$14\nBTLMSG_PARALYZED_A=$17  BTLMSG_BROKENTOPIECES=$1A  BTLMSG_SLAIN=$20\nBTLMSG_INEFFECTIVE=$21  BTLMSG_STRIKEFIRST=$22  BTLMSG_SURPRISED=$23\nBTLMSG_CANTRUN=$24  BTLMSG_RUNAWAY=$25  BTLMSG_CLOSECALL=$26\nBTLMSG_WOKEUP=$27  BTLMSG_SLEEPING=$28  BTLMSG_CURED=$29\nBTLMSG_PARALYZED_B=$2A  BTLMSG_HITS=$2B  BTLMSG_CRITICALHIT=$2C\nBTLMSG_DMG=$2E  BTLMSG_STOPPED=$2F  BTLMSG_STR=$33\nBTLMSG_AGI=$34  BTLMSG_INT=$35  BTLMSG_VIT=$36\nBTLMSG_LUCK=$37  BTLMSG_UP=$38  BTLMSG_TERMINATED=$3F\nBTLMSG_MISSED=$40  BTLMSG_INEFFECTIVENOW=$4A  BTLMSG_NOTHINGHAPPENS=$4E
+NesPrgRom:6C46A:CheckMaxLevel
+NesPrgRom:6C496:AwardStartingEXP
+NesPrgRom:6C508:StartingLevels_CheckDisplay
+NesPrgRom:6C520:StartingEquipment
+NesPrgRom:6C540:Copy_StartingEquipment
+NesPrgRom:6C710:CheckCanGetXP
+NesPrgRom:6C74A:LvlUp_AdjustBBSubStats
+NesPrgRom:6C7A2:data_MaxRewardPlusOne
+NesPrgRom:6C7A5:data_MaxHPPlusOne
+NesPrgRom:6C7A7:GetJoyInput_1B
+NesPrgRom:6C7AA:LvlUp_NoDisplay
+NesPrgRom:6C7DA:LvlUp_AwardAndUpdateExp
+NesPrgRom:6C80B:LvlUp_AwardExp
+NesPrgRom:6C856:LvlUp_AwardExp_RTS
+NesPrgRom:6C857:LvlUp_CompareExp
+NesPrgRom:6C860:LvlUp_GetCharExp
+NesPrgRom:6C86E:LvlUp_GetExpToAdvance
+NesPrgRom:6C881:LvlUp_LevelUp
+NesPrgRom:6C9E3:LvlUp_Display
+NesPrgRom:6CA42:Draw4EobBoxes
+NesPrgRom:6CA59:lut_LvlUpHitRateBonus
+NesPrgRom:6CA65:lut_LvlUpMagDefBonus
+NesPrgRom:6CA71:lut_LevelUpDataPtrs
+NesPrgRom:6CA89:lut_CharStatsPtrTable_1B:Relocated from lut_CharStatsPtrTable_0Bduplicate.
+NesPrgRom:6CA91:lut_CharMagicPtrTable
+NesPrgRom:6CA99:CapAAt200
+NesPrgRom:6CAA0:GiveRewardToParty
+NesPrgRom:6CAC1:GiveHpBonusToChar
+NesPrgRom:6CAEF:AddBattleRewardToVal
+NesPrgRom:6CB07:SumBattleReward
+NesPrgRom:6CB2E:MultiByteCmp
+NesPrgRom:6CB43:DivideRewardBySurvivors
+NesPrgRom:6CB78:MultiplyXA_1B
+NesPrgRom:6CB9A:RandAX_1B
+NesPrgRom:6CBB8:DrawEOBCombatBox_1B
+NesPrgRom:6CBE3:RespondDelay_UndrawAllCombatBoxes_1B
+NesPrgRom:6CC02:RespondDelay_1B
+NesPrgRom:6CC14:WaitForAnyInput_1B
+NesPrgRom:6CC22:BattleUpdateAudio_1B
+NesPrgRom:6CC32:lut_EOBText_1B
+NesPrgRom:6CC61:eobtext_NameLN
+NesPrgRom:6CC68:eobtext_HPMax
+NesPrgRom:6CC6B:eobtext_Npts
+NesPrgRom:6CC71:eobtext_PartyPerished
+NesPrgRom:6CC77:SubtractOneFromVal
+NesPrgRom:6CC81:lut_ExpToAdvance
+NesPrgRom:6CD20:CountNones
+NesPrgRom:6CDA9:data_LevelUpData_Raw
+NesPrgRom:6CFF5:GameOverUpdateSaveData
+NesPrgRom:6D100:lut_Recomp
+NesPrgRom:6D10F:NoRecomp
+NesPrgRom:6D110:ResetMP
+NesPrgRom:6D12F:ResetMP_ZeroMP
+NesPrgRom:6D156:ResetMP_MPLoop
+NesPrgRom:6D15C:ResetMP_MagicLoop
+NesPrgRom:6D169:ResetMP_NotMaxMP
+NesPrgRom:6D176:ResetMP_SkipMP
+NesPrgRom:6D1A1:ResetMP_FreeMP
+NesPrgRom:6D300:CheckDoorLocked
+NesPrgRom:6D34D:lut_LockPicking
+NesPrgRom:6D350:CheckLockPicking
+NesPrgRom:6D400:lut_ClassInnateResist
+NesPrgRom:6D40C:TransferByte_1B
+NesPrgRom:6D416:LoadIBStatsNew
+NesPrgRom:6D470:Throw_ClearHitState
+NesPrgRom:6D500:lut_ClassAltXpTableAddress
+NesPrgRom:6D518:LvlUp_GetExpExtended
+NesPrgRom:6D535:ClassLevelRequirements
+NesPrgRom:6D830:lut_EnableMpUpOnMaxGain
+NesPrgRom:6D83C:LevelUpMagicCurMP
+NesPrgRom:6D900:PrepBattleVarsAndEnterBattleNew
+NesPrgRom:6D91D:BossFormation
+NesPrgRom:6D940:BattleLogicLoopExt
+NesPrgRom:6D980:Battle_DoEnemyTurnExt
+NesPrgRom:6D9C0:Battle_DoPlayerTurnExt
+NesPrgRom:6DA00:PrepBattleAudio
+NesPrgRom:6DB00:BossScriptCounter:Optional boss script counter.
+NesPrgRom:6DD00:lut_BossEnemies
+NesPrgRom:6DD80:lut_BossSlotOffsets
+NesPrgRom:6DD90:lut_BossBackdrop
+NesPrgRom:6DDA0:BossCounterGlyphs
+NesPrgRom:6E000:AirBoat_CheckShip
+NesPrgRom:6E008:AirBoat_CS_HaveShip
+NesPrgRom:6E010:AirBoat_OWButtonA
+NesPrgRom:6E019:AirBoat_OWA_InAirship
+NesPrgRom:6E01C:AirBoat_NewLandingCheck
+NesPrgRom:6E02B:AirBoat_NotAirshipTile
+NesPrgRom:6E033:AirBoat_IsShipTile
+NesPrgRom:6E03D:AirBoat_HaveShip
+NesPrgRom:6E05F:AirBoat_FlyAirship
+NesPrgRom:6E06B:AirBoat_ShipRoutine
+NesPrgRom:6E070:AirBoat_Exit
+NesPrgRom:6E071:AirBoat_HaveAirship
+NesPrgRom:6E085:AirBoat_LiftOff
+NesPrgRom:6E09F:AirBoat_DockShip
+NesPrgRom:6E0C2:AirBoat_BoardCheck
+NesPrgRom:6E100:TrackerSettings
+NesPrgRom:6E110:ItemMenuTracker
+NesPrgRom:6E400:TrackerMapObjects
+NesPrgRom:6E500:lut_ShowTristateLockpicking
+NesPrgRom:6E501:TrackerLockpicking
+NesPrgRom:6E560:TrackerOptionBoxDims
+NesPrgRom:6E564:TrackerReminderSettings
+NesPrgRom:6E569:TrackerGoModeSettings
+NesPrgRom:6E580:DrawMainMenuTracker
+NesPrgRom:6EEC0:lut_ShardGoal
+NesPrgRom:6EEC3:NewDrawShardBox
+NesPrgRom:6EF80:FixBBAbsorb
+NesPrgRom:6F000:CheckIfClass
+NesPrgRom:6F080:StartWith
+NesPrgRom:6F200:lut_Blackbelts
+NesPrgRom:6F300:StartWithInit
+NesPrgRom:6F480:lut_IncreaseGP
+NesPrgRom:6F600:RecruitModeSwitcher
+NesPrgRom:6F700:StartWithBattleEffects
+NesPrgRom:72010:lut_ExtConsumables
+NesPrgRom:72020:DrawDrinkBox_Extended
+NesPrgRom:72053:DrawDrinkBoxRow
+NesPrgRom:7207A:DrawDrinkBoxEntry
+NesPrgRom:7209B:LessThan100
+NesPrgRom:720A1:LessThan10
+NesPrgRom:720B6:NothingToDraw
+NesPrgRom:720C6:BtlMag_Effect_CureAilment_1C
+NesPrgRom:720F7:BtlMag_Effect_CureAil_RTS_1C
+NesPrgRom:72102:BtlMag_Effect_Smoke
+NesPrgRom:72120:BtlMag_Effect_Smoke_End
+NesPrgRom:72125:BtlMag_Effect_Life
+NesPrgRom:72135:BtlMag_Effect_Life2
+NesPrgRom:72140:BtlMag_Effect_Smoke_Fiend2
+NesPrgRom:721C0:RetargetMagic
+NesPrgRom:72200:lut_CharClassPtrTable
+NesPrgRom:72204:HarmHurtWmOnly
+NesPrgRom:7223B:UNDEAD
+NesPrgRom:72250:Retarget
+NesPrgRom:72290:BtlMag_IntPatchRedirect:Intelligence-based spell effects. Indexed by spell effect ID.
+NesPrgRom:722A3:jumptable_PatchedMagicEffect
+NesPrgRom:722C9:SpellEffectDamage
+NesPrgRom:722E0:RetFromDamage
+NesPrgRom:722EB:SpellEffectDamageUndead
+NesPrgRom:722FD:RetFromDamageUndead
+NesPrgRom:72308:SpellEffectAilment
+NesPrgRom:7231C:SpellEffectSlow
+NesPrgRom:72330:SpellEffectLowerMorale
+NesPrgRom:72344:SpellEffectRecoverHP_RTS
+NesPrgRom:72349:SpellEffectRecoverHP
+NesPrgRom:7236F:RecoverHPContinue
+NesPrgRom:72392:SpellEffectEvadeDown
+NesPrgRom:723A6:SpellEffectRemoveResist
+NesPrgRom:723B8:RetFromRemoveResist
+NesPrgRom:723C3:SpellEffectInflictAilment2_RTS
+NesPrgRom:723C8:SpellEffectInflictAilment2
+NesPrgRom:723EC:RetFromInflictAilment2
+NesPrgRom:723F7:BtlMag_CalcElemHitChance_IntPatched
+NesPrgRom:7242B:RetFromHitChance
+NesPrgRom:7242C:IntPatch_lut_CharClassPtrTable
+NesPrgRom:72430:IntPatch_GetIntInX
+NesPrgRom:7243F:IntPatch_BtlMag_InitBaseHitChance
+NesPrgRom:7244A:IntPatch_RandAX
+NesPrgRom:72468:IntPatch_MultiplyXA
+NesPrgRom:7248A:IntPatch_MathBuf_Add
+NesPrgRom:724F0:NewClearZeroPage
+NesPrgRom:72600:MagicMenu_SwapPatched
+NesPrgRom:72670:DoImprovedPoison
+NesPrgRom:72699:Poison_constantModeStart
+NesPrgRom:726A8:Poison_diminishingPercentModeStart
+NesPrgRom:726B4:Poison_percentModeStart
+NesPrgRom:726B7:Poison_p_loop
+NesPrgRom:726C4:Poison_almostAllModeStart
+NesPrgRom:726D9:Poison_DoSubtract
+NesPrgRom:726ED:Poison_MathBuf_Sub16
+NesPrgRom:72721:PoisonMode
+NesPrgRom:72722:PoisonPercentLoopCount
+NesPrgRom:72723:PoisonConstantAmount
+NesPrgRom:72790:CalcBossMusic
+NesPrgRom:727AC:BossMusic_SetRNG
+NesPrgRom:727B8:Relocated_AbsorbUp
+NesPrgRom:727BF:FogAbsorbUp
+NesPrgRom:727CB:FogMDefUp
 NesPrgRom:727DA:Fog2AbsorbUp
+NesPrgRom:727E6:Fog2MDefUp
 NesPrgRom:727F2:AbsorbBankSwap
-NesPrgRom:7C8AA:Skip_Nones
-NesPrgRom:7D7C8:BtlMag_ApplyDamage3
-NesPrgRom:7D83A:BtlMag_ApplyDamage2
+NesPrgRom:74000:lut_ScoreData
+NesPrgRom:779A0:SelectMusic
+NesPrgRom:779F0:MusicPlay_ReturnToBank0D
+NesPrgRom:77A00:MusicPlay_L:Music engine relocated from $0D at $B000.
+NesPrgRom:77A03:Music_NewSong
+NesPrgRom:77A99:MusicPlay
+NesPrgRom:77B89:Music_ChannelScore
+NesPrgRom:77B94:Music_DoScore_IncByA
+NesPrgRom:77BA3:Music_DoScore
+NesPrgRom:77C17:Music_LoopCode
+NesPrgRom:77C50:Music_Note
+NesPrgRom:77C5A:Music_Rest
+NesPrgRom:77C68:Music_ApplyTone
+NesPrgRom:77C92:Music_ApplyLength
+NesPrgRom:77CA8:Music_ApplyLength_Rest
+NesPrgRom:77CB8:Music_SetTempo
+NesPrgRom:77CCD:Music_SetOctave
+NesPrgRom:77CDF:Music_SetEnvPattern
+NesPrgRom:77CF3:lut_OctaveOffset
+NesPrgRom:77CF9:lut_NoteFreqs
+NesPrgRom:77D59:lut_NoteLengths
+NesPrgRom:77DB9:lut_EnvSpeeds
+NesPrgRom:77DC9:lut_EnvPatterns
+NesPrgRom:78000:NewGamePartyGeneration:Party generation relocated from bank $0E.
+NesPrgRom:780A4:PtyGen_DrawScreen
+NesPrgRom:780C1:DoPartyGen_OnCharacter
+NesPrgRom:78110:lut_AllowedClasses
+NesPrgRom:78114:lut_ClassMask
+NesPrgRom:7812C:DoNameInput
+NesPrgRom:7820F:PtyGen_Frame
+NesPrgRom:7822A:CharName_Frame
+NesPrgRom:7824C:PtyGen_Joy
+NesPrgRom:7826C:PtyGen_DrawBoxes
+NesPrgRom:782A0:PtyGen_DrawText
+NesPrgRom:782B0:PtyGen_DrawOneText
+NesPrgRom:78322:PtyGen_DrawCursor
+NesPrgRom:78331:CharName_DrawCursor
+NesPrgRom:7834A:PtyGen_DrawChars
+NesPrgRom:78379:NameInput_DrawName
+NesPrgRom:783AC:DrawNameInputScreen
+NesPrgRom:78406:lut_NameInputRowStart
+NesPrgRom:7840D:lut_NameInput
+NesPrgRom:784AA:lut_PtyGenBuf
+NesPrgRom:784EB:PlaySFX_MenuSel_1E
+NesPrgRom:78504:PlaySFX_MenuMove_1E
+NesPrgRom:7851A:MenuWaitForBtn_SFX_1E
+NesPrgRom:7852C:MenuFrame_1E
+NesPrgRom:7855B:TurnMenuScreenOn_ClearOAM_1E
+NesPrgRom:7855E:TurnMenuScreenOn_1E
+NesPrgRom:78584:ClearNT_1E
+NesPrgRom:785B0:PartyPermissions
+NesPrgRom:78650:PartyClassSelectionMask
+NesPrgRom:78652:PartyClassSelection
+NesPrgRom:78680:PrintCharStatOrIcon
+NesPrgRom:786E0:LoadBattleStepSeed
+NesPrgRom:78800:DrawInfoBox
+NesPrgRom:78970:InfoWindowContent
+NesPrgRom:7B000:DoWalkDamage
+NesPrgRom:7B100:AssignMapTileDamage
+NesPrgRom:7BA00:lut_StatsPage
+NesPrgRom:7BA06:StatsMenu_lut_BoxSize
+NesPrgRom:7BA0A:StatsMenu_lut_TextPosition
+NesPrgRom:7BA0D:StatsMenu
+NesPrgRom:7BA14:StatsMenu_noselect
+NesPrgRom:7BA1B:StatsMenu_noa
+NesPrgRom:7BA23:StatsMenu_nob
+NesPrgRom:7BA27:EnterStatsMenu
+NesPrgRom:7BA40:DrawStatsScreen
+NesPrgRom:7BA6C:loopBox
+NesPrgRom:7BA87:loopText
+NesPrgRom:7BAC1:ClearNT_L
+NesPrgRom:7BAD5:TurnMenuScreenOn_L
+NesPrgRom:7BB00:TrackOverworld
+NesPrgRom:7BB30:TrackStandardMap
+NesPrgRom:7BB50:TrackShop
+NesPrgRom:7BB70:TrackMainMenu
+NesPrgRom:7BB90:TrackLineupMenu
+NesPrgRom:7BBB0:TrackEndingScene
+NesPrgRom:7BBD0:TrackBridgeScene
+NesPrgRom:7BBF0:TrackTitleScreen
+NesPrgRom:7BCC0:Archipelago
+NesPrgRom:7C000:GameStart_L
+NesPrgRom:7C003:DrawComplexString_L
+NesPrgRom:7C006:DrawBox_L
+NesPrgRom:7C009:CallMusicPlay_L
+NesPrgRom:7C00C:UpdateJoy_L
+NesPrgRom:7C00F:DrawPalette_L
+NesPrgRom:7C012:GameStart
+NesPrgRom:7C0CB:DoOverworld
+NesPrgRom:7C0D1:EnterOverworldLoop
+NesPrgRom:7C140:DoOWTransitions
+NesPrgRom:7C215:FlyAirship
+NesPrgRom:7C23C:ProcessOWInput
+NesPrgRom:7C265:CastableItemTargeting_LongJump:Calls CastableItemTargeting in bank $0F at $8AD0.
+NesPrgRom:7C26B:SkipNoneCharacters_LongJump:Calls SkipNoneCharacters in bank $0F at $8B40.
+NesPrgRom:7C271:LoadStartingStats_LongJump:Calls LoadStartingStats in bank $1F at $C783.
+NesPrgRom:7C277:CheckNoneAilment_LongJump:Calls CheckNoneAilment in bank $0F at $8BB0.
+NesPrgRom:7C30F:LoadOWTilesetData
+NesPrgRom:7C335:OverworldMovement
+NesPrgRom:7C346:SetOWScroll_PPUOn
+NesPrgRom:7C34B:SetOWScroll
+NesPrgRom:7C36C:OWMove_Right
+NesPrgRom:7C396:OWMove_Left
+NesPrgRom:7C3C4:OW_MovePlayer
+NesPrgRom:7C3D2:OWMove_Down
+NesPrgRom:7C406:OWMove_Up
+NesPrgRom:7C43C:ClearOAM
+NesPrgRom:7C454:ClearZeroPage
+NesPrgRom:7C469:DisableAPU
+NesPrgRom:7C47D:OWCanMove
+NesPrgRom:7C54A:GetBattleFormation
+NesPrgRom:7C571:BattleStepRNG
+NesPrgRom:7C58C:lut_FormationWeight
+NesPrgRom:7C5CC:UnboardBoat
+NesPrgRom:7C5D2:UnboardBoat_Abs
+NesPrgRom:7C5E4:Board_Fail
+NesPrgRom:7C5E6:BoardCanoe
+NesPrgRom:7C609:BoardShip
+NesPrgRom:7C632:DockShip
+NesPrgRom:7C64D:IsOnBridge
+NesPrgRom:7C666:IsOnCanal
+NesPrgRom:7C681:CallMusicPlay_NoSwap
+NesPrgRom:7C689:CallMusicPlay
+NesPrgRom:7C696:GetOWTile
+NesPrgRom:7C6B8:LandAirship
+NesPrgRom:7C6FD:PrepOverworld
+NesPrgRom:7C708:BossCounter_CommandRound
+NesPrgRom:7C70E:BossCounter_SurpriseRound
+NesPrgRom:7C714:UpdateBossCounter
+NesPrgRom:7C762:EnterOW_PalCyc
+NesPrgRom:7C76D:NewGame_LoadStartingStats
+NesPrgRom:7C783:LoadStartingStats
+NesPrgRom:7C7DE:MapTileDamage
+NesPrgRom:7C7FB:MapPoisonDamage
+NesPrgRom:7C861:AssignMapTileDamage_Jump
+NesPrgRom:7C888:VerifyChecksum
+NesPrgRom:7C8A4:CheckNoneBattleSprite_LongJump:Calls CheckNoneBattleSprite in bank $0F at $8BD0.\nReplaces MinigameReward.
+NesPrgRom:7C8AA:Skip_Nones_LongJump:Calls Skip_Nones in bank $0F at $8BF0.
+NesPrgRom:7C8B3:DoStandardMap
+NesPrgRom:7C8B6:StandardMapLoop
+NesPrgRom:7C9C4:ProcessSMInput
+NesPrgRom:7CA76:CanPlayerMoveSM
+NesPrgRom:7CAA2:IsObjectInPath
+NesPrgRom:7CB25:CanTalkToMapObject
+NesPrgRom:7CB61:GetSMTargetCoords
+NesPrgRom:7CB94:GetSMTilePropNow
+NesPrgRom:7CBBE:GetSMTileProperties
+NesPrgRom:7CBE2:TalkToSMTile
+NesPrgRom:7CC08:LoadSMTilesetData
+NesPrgRom:7CC74:Copy256
+NesPrgRom:7CC80:StandardMapMovement
+NesPrgRom:7CCA1:SetSMScroll
+NesPrgRom:7CCBF:SMMove_Right
+NesPrgRom:7CCEB:SMMove_Left
+NesPrgRom:7CD1B:SM_MovePlayer
+NesPrgRom:7CD29:SMMove_Down
+NesPrgRom:7CD64:SMMove_Up
+NesPrgRom:7CDA1:lut_SMMoveJmpTbl
+NesPrgRom:7CDC1:SMMove_Treasure
+NesPrgRom:7CDC3:SMMove_Battle
+NesPrgRom:7CDE4:SMMove_Dmg
+NesPrgRom:7CDE6:SMMove_Crown
+NesPrgRom:7CDED:SMMove_NoSpecialItem
+NesPrgRom:7CDF3:SMMove_Cube
+NesPrgRom:7CDFA:SMMove_4Orbs
+NesPrgRom:7CE08:SMMove_HaveSpecialItem
+NesPrgRom:7CE0E:SMMove_UseRod
+NesPrgRom:7CE10:SMMove_UseLute
+NesPrgRom:7CE12:OrbReward_Earth:Replaces SMMove_EarthOrb.
+NesPrgRom:7CE18:OrbReward_Fire:Replaces SMMove_FireOrb.
+NesPrgRom:7CE1E:OrbReward_Water:Replaces SMMove_WaterOrb.
+NesPrgRom:7CE24:OrbReward_Air:Replaces SMMove_AirOrb.
+NesPrgRom:7CE28:OrbReward_Continue
+NesPrgRom:7CE40:SMMove_AltarEffect
+NesPrgRom:7CE44:SMMove_CloseRoom
+NesPrgRom:7CE4F:SMMove_OK
+NesPrgRom:7CE51:SMMove_Norm
+NesPrgRom:7CE53:SMMove_Door
+NesPrgRom:7CEBA:RedrawDoor_Exit
+NesPrgRom:7CEBB:RedrawDoor
+NesPrgRom:7CF1E:PlayDoorSFX
+NesPrgRom:7CF2E:EnterStandardMap
+NesPrgRom:7CF3A:ReenterStandardMap
+NesPrgRom:7CF42:LoadStandardMapAndObjects
+NesPrgRom:7CF55:PrepStandardMap
+NesPrgRom:7CF60:DrawEncounterCounter_LongJump:Calls DrawEncounterCounter in bank $0F at $A300.
+NesPrgRom:7CFCB:ProgressiveScaling_LongJump:Calls ProgressiveScaling in bank $0F at $9100.\nReplaces AssertNasirCRC.
+NesPrgRom:7CFD1:DrawCritCount_LongJump:Calls DrawCritCount in bank $0F at $92A0.
+NesPrgRom:7CFD7:SwitchToPartyGenBank
+NesPrgRom:7CFE7:DrawFullMap
+NesPrgRom:7D023:StartMapMove
+NesPrgRom:7D0E9:DoMapDrawJob
+NesPrgRom:7D102:ScrollUpOneRow
+NesPrgRom:7D126:LoadStandardMap
+NesPrgRom:7D156:Map_RTS
+NesPrgRom:7D157:LoadOWMapRow
+NesPrgRom:7D186:DecompressMap
+NesPrgRom:7D1E4:PrepSMRowCol
+NesPrgRom:7D258:PrepRowCol
+NesPrgRom:7D2E9:DrawMapRowCol
+NesPrgRom:7D401:PrepAttributePos
+NesPrgRom:7D46F:DrawMapAttributes
+NesPrgRom:7D4B1:DrawDialogueBox
+NesPrgRom:7D53E:PrepDialogueBoxAttr
+NesPrgRom:7D549:PrepDialogueBoxRow
+NesPrgRom:7D59A:DlgBoxPrep_UL
+NesPrgRom:7D5AC:DlgBoxPrep_UR
+NesPrgRom:7D5BE:DlgBoxPrep_DL
+NesPrgRom:7D5D0:DlgBoxPrep_DR
+NesPrgRom:7D5E2:lut_2xNTRowStartLo
+NesPrgRom:7D5F2:lut_2xNTRowStartHi
+NesPrgRom:7D602:ShowDialogueBox
+NesPrgRom:7D6A1:DialogueBox_Frame
+NesPrgRom:7D6C7:DialogueBox_Sfx
+NesPrgRom:7D6DC:ScreenWipe_Open
+NesPrgRom:7D701:ScreenWipe_Close
+NesPrgRom:7D723:ScreenWipe_Finalize
+NesPrgRom:7D72F:ScreenWipeFrame_Prep
+NesPrgRom:7D742:ScreenWipeFrame
+NesPrgRom:7D788:WaitScanline
+NesPrgRom:7D79D:StartScreenWipe
+NesPrgRom:7D7C2:UpdateJoy_LongJump:Calls UpdateJoy in bank $0F at $8200.
+NesPrgRom:7D7C8:LongJump:Long jump dispatcher. Reads the target address and bank after the JSR.
+NesPrgRom:7D806:TrackAmbushAndStrikeFirst_LongJump:Calls TrackAmbushAndStrikeFirst in bank $0F at $8420.
+NesPrgRom:7D80C:TrackBattleCount_LongJump:Calls TrackBattleCount in bank $0F at $8400.
+NesPrgRom:7D812:StartWith_LongJump:Calls StartWith in bank $1B at $B080.
+NesPrgRom:7D81C:TrackRuns_LongJump:Calls TrackRuns in bank $0F at $8480.
+NesPrgRom:7D822:TrackPhysicalDamage_LongJump:Calls TrackPhysicalDamage in bank $0F at $84B0.
+NesPrgRom:7D828:ReadBattleInput_LongJump:Calls ReadBattleInput in bank $0F at $8580.
+NesPrgRom:7D82E:TrackPartyWipes_LongJump:Calls TrackPartyWipes in bank $0F at $85D0.
+NesPrgRom:7D834:TrackNothingHere_LongJump:Calls TrackNothingHere in bank $0F at $8600.
+NesPrgRom:7D83A:TrackMagicDamage_LongJump:Calls TrackMagicDamage in bank $0F at $8500.
+NesPrgRom:7D840:SelectMenuColor_LongJump:Calls SelectMenuColor in bank $0F at $861C.
+NesPrgRom:7D846:StatsMenu_LongJump:Calls StatsMenu in bank $1E at $BA0D.
+NesPrgRom:7D850:DrawPalette
+NesPrgRom:7D862:DrawMapPalette
+NesPrgRom:7D880:_DrawPalette_Norm
+NesPrgRom:7D89F:WaitVBlank_NoSprites
+NesPrgRom:7D8AB:LoadMapPalettes
+NesPrgRom:7D8CD:BattleTransition
+NesPrgRom:7D918:PalCyc_DrawPalette
+NesPrgRom:7D946:CyclePalettes
+NesPrgRom:7D982:PalCyc_SetScroll
+NesPrgRom:7D9B3:PalCyc_GetInitialPal
+NesPrgRom:7D9EF:PalCyc_Step
+NesPrgRom:7DA4E:DoAltarEffect
+NesPrgRom:7DADE:AltarFrame
+NesPrgRom:7DB00:WaitAltarScanline
+NesPrgRom:7DB09:BattleStepSeed
+NesPrgRom:7DB0B:DoAltarScanline
+NesPrgRom:7DB26:PlaySFX_Error
+NesPrgRom:7DB60:DrawDialogueString_Done
+NesPrgRom:7DB64:DrawDialogueString
+NesPrgRom:7DC80:SetPPUAddrToDest
+NesPrgRom:7DCAB:CoordToNTAddr
+NesPrgRom:7DCBC:DrawImageRect
+NesPrgRom:7DCF4:lut_NTRowStartLo
+NesPrgRom:7DD14:lut_NTRowStartHi
+NesPrgRom:7DD34:FindEmptyWeaponSlot
+NesPrgRom:7DD46:FindEmptyArmorSlot
+NesPrgRom:7DD58:lut_WeaponSlots
+NesPrgRom:7DD68:lut_ArmorSlots
+NesPrgRom:7DD78:OpenTreasureChest
+NesPrgRom:7DD9A:NewGame_LoadStartingLevels
+NesPrgRom:7DDD0:ChestInfo_Jump
+NesPrgRom:7DDE0:CropScreen
+NesPrgRom:7DDEA:AddGPToParty
+NesPrgRom:7DE29:DrawComplexString_Exit
+NesPrgRom:7DE36:DrawComplexString
+NesPrgRom:7DF2D:CustomIconAccess
+NesPrgRom:7E063:DrawBox
+NesPrgRom:7E0A5:DrawBoxRow_Mid
+NesPrgRom:7E0D7:DrawBoxRow_Bot
+NesPrgRom:7E0FC:DrawBoxRow_Top
+NesPrgRom:7E12E:MenuCondStall
+NesPrgRom:7E146:EraseBox
+NesPrgRom:7E1A8:AnimateAirshipTakeoff
+NesPrgRom:7E1C2:AnimateAirshipLanding
+NesPrgRom:7E1E1:AirshipTransitionFrame
+NesPrgRom:7E225:DrawOWSprites
+NesPrgRom:7E281:DrawPlayerMapmanSprite
+NesPrgRom:7E2B8:DrawAirshipShadow
+NesPrgRom:7E2D5:DrawMMV_Ship
+NesPrgRom:7E2DC:DrawMMV_Canoe
+NesPrgRom:7E2DE:Draw2x2Vehicle
+NesPrgRom:7E2E0:Draw2x2Vehicle_Set
+NesPrgRom:7E2F0:DrawMMV_OnFoot
+NesPrgRom:7E301:Draw2x2Sprite
+NesPrgRom:7E36A:lut_VehicleSprY
+NesPrgRom:7E373:DrawOWObj_Ship
+NesPrgRom:7E38C:DrawOWObj_Airship
+NesPrgRom:7E3A5:DrawOWObj_Exit
+NesPrgRom:7E3A6:DrawOWObj_BridgeCanal
+NesPrgRom:7E3DF:ConvertOWToSprite
+NesPrgRom:7E40F:DrawSMSprites
+NesPrgRom:7E417:lut_VehicleFacingSprTblOffset
+NesPrgRom:7E427:lut_PlayerMapmanSprTbl
+NesPrgRom:7E467:lut_VehicleSprTbl
+NesPrgRom:7E4A7:lut_OWObjectSprTbl
+NesPrgRom:7E4C7:UpdateAndDrawMapObjects
+NesPrgRom:7E4F6:DrawMapObjectsNoUpdate
+NesPrgRom:7E50A:MapObjectMove
+NesPrgRom:7E630:CanMapObjMove
+NesPrgRom:7E688:AnimateAndDrawMapObject
+NesPrgRom:7E6D8:DrawMapObject
+NesPrgRom:7E7AB:lut_2x2MapObj_Right
+NesPrgRom:7E7BB:lut_2x2MapObj_Left
+NesPrgRom:7E7CB:lut_2x2MapObj_Up
+NesPrgRom:7E7DB:lut_2x2MapObj_Down
+NesPrgRom:7E7EB:LoadMapObjects
+NesPrgRom:7E83B:LoadSingleMapObject
+NesPrgRom:7E89C:LoadEpilogueSceneGFX
+NesPrgRom:7E8CB:LoadBridgeSceneGFX
+NesPrgRom:7E8FA:LoadNewGameCHRPal
+NesPrgRom:7E900:LoadBattleCHRPal
+NesPrgRom:7E906:LoadMenuCHRPal
+NesPrgRom:7E90C:LoadShopCHRPal
+NesPrgRom:7E912:LoadSMCHR
+NesPrgRom:7E920:LoadOWCHR
+NesPrgRom:7E92E:LoadPlayerMapmanCHR
+NesPrgRom:7E940:LoadOWObjectCHR
+NesPrgRom:7E94B:LoadOWBGCHR
+NesPrgRom:7E95A:CHRLoadToA
+NesPrgRom:7E965:CHRLoad
+NesPrgRom:7E967:CHRLoad_Cont
+NesPrgRom:7E975:LoadTilesetAndMenuCHR
+NesPrgRom:7E98E:LoadMenuCHR
+NesPrgRom:7E99E:LoadMapObjCHR
+NesPrgRom:7EA02:LoadShopBGCHRPalettes
+NesPrgRom:7EA28:LoadBattleBGCHRAndPalettes
+NesPrgRom:7EA7A:LoadBattleBGCHRPointers
+NesPrgRom:7EA9F:LoadMenuBGCHRAndPalettes
+NesPrgRom:7EAB9:LoadBatSprCHRPalettes_NewGame
+NesPrgRom:7EAE1:LoadBatSprCHRPalettes
+NesPrgRom:7EB29:LoadBorderPalette_Blue
+NesPrgRom:7EB2D:LoadBorderPalette_Black
+NesPrgRom:7EB42:LoadShopTypeAndPalette
+NesPrgRom:7EB5A:LoadBackdropPalette
+NesPrgRom:7EB74:lut_ShopPalettes
+NesPrgRom:7EB7C:LoadBattleBackdropPalette
+NesPrgRom:7EB8D:LoadBattleBGPalettes
+NesPrgRom:7EB93:Faux_LoadBattleBGPalettes
+NesPrgRom:7EB99:LoadBattleSpritePalettes
+NesPrgRom:7EBB5:lut_ShopTypes
+NesPrgRom:7EBFC:DrawOBSprite_Exit
+NesPrgRom:7EBFD:DrawOBSprite
+NesPrgRom:7EC24:DrawSimple2x3Sprite
+NesPrgRom:7EC95:DrawCursor
+NesPrgRom:7ECA4:lutClassBatSprPalette
+NesPrgRom:7ECB0:lutCursor2x2SpriteTable
+NesPrgRom:7ECB9:LoadPrice
+NesPrgRom:7ECDA:DrawEquipMenuStrings
+NesPrgRom:7ED72:lut_EquipStringPositions
+NesPrgRom:7ED92:UnadjustEquipStats
+NesPrgRom:7EE1B:ReadjustEquipStats
+NesPrgRom:7EEB7:UnadjustBBEquipStats
+NesPrgRom:7EEDB:ReadjustBBEquipStats
+NesPrgRom:7EF18:DrawItemBox
+NesPrgRom:7EFCC:lutItemBoxStrPos
+NesPrgRom:7EFFC:SortEquipmentList
+NesPrgRom:7F050:lut_DTE2
+NesPrgRom:7F0A0:lut_DTE1
+NesPrgRom:7F100:lut_RNG
+NesPrgRom:7F200:EnterBattle_L
+NesPrgRom:7F203:Battle_WritePPUData_L
+NesPrgRom:7F206:Battle_ReadPPUData_L
+NesPrgRom:7F209:BattleCrossPageJump_L
+NesPrgRom:7F20C:ClearBattleMessageBuffer_L
+NesPrgRom:7F20F:UndrawNBattleBlocks_L
+NesPrgRom:7F212:DrawRosterBox_L
+NesPrgRom:7F215:DrawCommandBox_L
 NesPrgRom:7F218:DrawCombatBox_L
 NesPrgRom:7F21B:DrawBattleMagicBox_L
+NesPrgRom:7F21E:BattleWaitForVBlank_L
+NesPrgRom:7F221:DrawBattleItemBox_L
+NesPrgRom:7F224:DrawDrinkBox_L
+NesPrgRom:7F227:BattleRNG_L
+NesPrgRom:7F22A:BattleScreenShake_L
+NesPrgRom:7F22D:FormatBattleString_L
+NesPrgRom:7F230:SwapBtlTmpBytes_L
+NesPrgRom:7F233:SetBattlePPUAddr
+NesPrgRom:7F23E:Battle_WritePPUData
+NesPrgRom:7F268:Battle_ReadPPUData
+NesPrgRom:7F284:BattleCrossPageJump
+NesPrgRom:7F28D:EnterBattle
+NesPrgRom:7F385:DrawBattleBackdropRow
+NesPrgRom:7F3BF:SetPPUAddr_XA
+NesPrgRom:7F3C6:Battle_PlayerBox
+NesPrgRom:7F3E2:BattleBox_vAXY
+NesPrgRom:7F3F1:Battle_PPUOff
+NesPrgRom:7F400:lut_BtlAttrTbl
+NesPrgRom:7F440:BattleScreenShake
+NesPrgRom:7F471:LoadBattlePalette
+NesPrgRom:7F485:Battle_UpdatePPU_UpdateAudio_FixedBank
+NesPrgRom:7F493:BattleUpdateAudio_FixedBank
+NesPrgRom:7F4A1:BattleWaitForVBlank
+NesPrgRom:7F4AA:BattleDrawMessageBuffer
+NesPrgRom:7F4E5:Battle_DrawMessageRow_VBlank
+NesPrgRom:7F4E8:Battle_DrawMessageRow
+NesPrgRom:7F4FF:BattleDrawMessageBuffer_Reverse
+NesPrgRom:7F544:GetBattleMessagePtr
+NesPrgRom:7F572:DrawBattleBox_Row
+NesPrgRom:7F59B:DrawBattleBox
+NesPrgRom:7F5ED:DrawBattleBox_NextBlock
+NesPrgRom:7F5FB:DrawBattleBox_FetchBlock
+NesPrgRom:7F607:DrawBattleBox_Exit
+NesPrgRom:7F608:DrawBattleBoxAndText
+NesPrgRom:7F620:ClearBattleMessageBuffer
 NesPrgRom:7F648:DrawBlockBuffer
+NesPrgRom:7F65A:UndrawBattleBlock
+NesPrgRom:7F690:BattleDraw_AddBlockToBuffer
+NesPrgRom:7F6B3:UndrawNBattleBlocks
+NesPrgRom:7F6C3:DrawRosterBox
+NesPrgRom:7F700:DrawCommandBox
+NesPrgRom:7F71C:DrawCombatBox
+NesPrgRom:7F757:ClearUnformattedCombatBoxBuffer
 NesPrgRom:7F764:DrawBattleMagicBox
 NesPrgRom:7F799:@TopPage
 NesPrgRom:7F7EC:@BottomPage
 NesPrgRom:7F841:@Done_MagicBox
 NesPrgRom:7F844:BattleMenu_DrawMagicNames
-NesPrgRom:7FE03:SwapPRG
-NesInternalRam:0098:btl_magdataptr_low
-NesInternalRam:0099:btl_magdataptr_high
-NesSaveRam:0872:btlmag_defender_magdef
+NesPrgRom:7F897:ShiftLeft6
+NesPrgRom:7F898:ShiftLeft5
+NesPrgRom:7F89E:DrawBattleItemBox
+NesPrgRom:7F921:DrawDrinkBox
+NesPrgRom:7F99C:GetPointerToRosterString
+NesPrgRom:7F9AB:DrawBattleString
+NesPrgRom:7F9E4:lut_EnemyRosterBox
+NesPrgRom:7F9E9:lut_CombatBoxes
+NesPrgRom:7FA11:lut_CombatItemMagicBox
+NesPrgRom:7FA16:lut_CombatDrinkBox
+NesPrgRom:7FA1B:lua_BattleCommandBoxInfo
+NesPrgRom:7FA51:lut_EnemyRosterStrings
+NesPrgRom:7FA59:FormatBattleString
+NesPrgRom:7FAA6:DrawBattleString_ExpandChar
+NesPrgRom:7FAF1:DrawBattleString_DrawChar
+NesPrgRom:7FAFC:DrawBattle_Division
+NesPrgRom:7FB1E:DrawBattleString_Code11
+NesPrgRom:7FB2F:DrawBattleString_Code0C
+NesPrgRom:7FB3D:DrawBattle_Number
+NesPrgRom:7FB93:DrawBattleString_Code11_Short
+NesPrgRom:7FB96:DrawBattleString_ControlCode
+NesPrgRom:7FC00:BattleDrawLoadSubSrcPtr
+NesPrgRom:7FC26:DrawBattleMessage
+NesPrgRom:7FC39:DrawString_SpaceRun
+NesPrgRom:7FC4F:DrawEntityName
+NesPrgRom:7FC7A:DrawEnemyName
+NesPrgRom:7FC8D:DrawBattleSubString_Max8
+NesPrgRom:7FC94:DrawBattleSubString
+NesPrgRom:7FCAA:lut_CharacterNamePtr
+NesPrgRom:7FCB2:DrawBattle_IncSrcPtr
+NesPrgRom:7FCBB:UNUSED_DrawBattle_IncSrcPtr
+NesPrgRom:7FCC2:DrawBattleString_IncDstPtr
+NesPrgRom:7FCCF:SwapBtlTmpBytes
+NesPrgRom:7FCE7:BattleRNG
+NesPrgRom:7FCF1:lut_BattleRNG
+NesPrgRom:7FDF1:ResetCursorPalette_LongJump:Calls ResetCursorPalette in bank $0F at $9380.
+NesPrgRom:7FDF7:LoadMapObjectAndCounterTiles
+NesPrgRom:7FDFA:LoadEncounterCounterTiles_LongJump:Calls LoadEncounterCounterTiles in bank $0F at $A2A0.
+NesPrgRom:7FE00:WaitForVBlank_L
+NesPrgRom:7FE03:SwapPRG:MMC3 bank switch. The original SwapPRG_L entry now contains the routine.\nThis code also replaces SetMMC1SwapMode at $FE06.
+NesPrgRom:7FE20:ResolveMapObjectTileBase
+NesPrgRom:7FE2E:OnReset
+NesPrgRom:7FE48:InitMMC3
+NesPrgRom:7FE9C:OnNMI
+NesPrgRom:7FEA8:WaitForVBlank
+NesPrgRom:7FEBB:OnIRQ
+NesPrgRom:7FEBE:ClearBGPalette
+NesPrgRom:7FF02:Dialogue_CoverSprites_VBl
+NesPrgRom:7FF20:DimBatSprPalettes
+NesPrgRom:7FF40:BrightenBatSprPalettes
+NesPrgRom:7FF64:BackUpBatSprPalettes
+NesPrgRom:7FF70:PaletteFrame
+NesPrgRom:7FF81:CountEncounterStep_LongJump:Calls CountEncounterStep in bank $0F at $A240.
+NesPrgRom:7FF87:CountWalkingBattle_LongJump:Calls CountWalkingBattle in bank $0F at $A24A.
+NesPrgRom:7FF90:FadeOutBatSprPalettes
+NesPrgRom:7FFA8:FadeInBatSprPalettes
+NesPrgRom:7FFB9:DrawSeedAndFlags_LongJump:Calls DrawSeedAndFlags in bank $0F at $8980.
+NesPrgRom:7FFC0:CallMinimapDecompress
+NesPrgRom:7FFCD:InitMMC3_Continue
+NesPrgRom:7FFFA:NMI_Vector
+NesPrgRom:7FFFC:Reset_Vector
+NesPrgRom:7FFFE:IRQ_Vector
+NesInternalRam:0007:story_dropinput
+NesInternalRam:000D:inroom:bit 7 is the actual inroom flag. $x1=entering room, $x2=entering locked room (different sprite vis), $x5=exiting room, $x6=exiting locked room
+NesInternalRam:000E:doorppuaddr:2 bytes, PPU address of door drawing work
+NesInternalRam:0010:tmp:16 bytes
+NesInternalRam:0018:mu_scoreptr:2 bytes, shared tmp
+NesInternalRam:001C:dlgbox_row:shared tmp\nAlso used as palcyc_mode.
+NesInternalRam:0020:joy:RIGHT=$01  LEFT=$02  DOWN=$04\nUP=$08  BTN_START=$10
+NesInternalRam:0021:joy_ignore
+NesInternalRam:0022:joy_select
+NesInternalRam:0023:joy_start
+NesInternalRam:0024:joy_a
+NesInternalRam:0025:joy_b
+NesInternalRam:0026:sprindex
+NesInternalRam:0027:ow_scroll_x:X scroll of OW in tiles
+NesInternalRam:0028:ow_scroll_y:Y scroll in tiles
+NesInternalRam:0029:sm_scroll_x:Standard map horizontal scroll in tiles.
+NesInternalRam:002A:sm_scroll_y:Standard map vertical scroll in tiles.
+NesInternalRam:002B:mapdraw_x
+NesInternalRam:002C:mapdraw_y
+NesInternalRam:002D:mapflags:bit 0 set when in standard map. bit 1 set to indicate column drawing instead of row drawing
+NesInternalRam:002F:scroll_y:Y scroll in tiles (16x16). range=0-E
+NesInternalRam:0030:mapdraw_nty
+NesInternalRam:0031:mapdraw_ntx
+NesInternalRam:0032:mapdraw_job:0=no job, 1=draw attribs, 2=draw tiles
+NesInternalRam:0033:facing:1=R 2=L 4=D 8=U\nAlso used as mg_slidedir.
+NesInternalRam:0034:move_speed:pixels to move per frame (map)
+NesInternalRam:0035:move_ctr_x:pixels between tiles (map movement -- 00-0F)
+NesInternalRam:0036:move_ctr_y:Vertical pixel position within a map tile ($00-$0F).
+NesInternalRam:0037:menustall:See MenuCondStall in bank $1F.
+NesInternalRam:0038:box_x:Also used as theend_x.
+NesInternalRam:0039:box_y:Also used as theend_y.
+NesInternalRam:003A:dest_x
+NesInternalRam:003B:dest_y
+NesInternalRam:003C:box_wd:Also used as dest_wd.
+NesInternalRam:003D:box_ht:Also used as dest_ht.
+NesInternalRam:003E:text_ptr:2 bytes\nAlso used as image_ptr.
+NesInternalRam:0040:spr_x
+NesInternalRam:0041:spr_y:Also used as mm_maprow.
+NesInternalRam:0042:vehicle:1=walking, 2=canoe, 4=ship, 8=airship
+NesInternalRam:0043:inforest:nonzero if in forest
+NesInternalRam:0044:tileprop:2 bytes\nTP_SPEC_DOOR=$02  TP_SPEC_LOCKED=$04  TP_SPEC_CLOSEROOM=$06\nTP_SPEC_TREASURE=$08  TP_SPEC_BATTLE=$0A  TP_SPEC_DAMAGE=$0C\nTP_SPEC_CROWN=$0E  TP_SPEC_CUBE=$10  TP_SPEC_4ORBS=$12\nTP_SPEC_USEROD=$14  TP_SPEC_USELUTE=$16  TP_SPEC_EARTHORB=$18\nTP_SPEC_FIREORB=$1A  TP_SPEC_WATERORB=$1C  TP_SPEC_AIRORB=$1E\nTP_SPEC_MASK=$1E  TP_TELE_EXIT=$C0  TP_TELE_NORM=$80\nTP_TELE_WARP=$40  TP_TELE_NONE=$00  TP_TELE_MASK=$C0\nTP_NOTEXT_MASK=$C2  TP_BATTLEMARKER=$20  TP_NOMOVE=$01
+NesInternalRam:0046:vehicle_next:vehicle we're walking onto
+NesInternalRam:0047:vehchgpause:forced pause when changing vehicles
+NesInternalRam:0048:cur_map
+NesInternalRam:0049:cur_tileset
+NesInternalRam:004A:cur_mapobj:counter for updating which map object
+NesInternalRam:004B:music_track
+NesInternalRam:004C:mu_chanprimer
+NesInternalRam:004D:mu_chan
+NesInternalRam:0050:entering_shop:nonzero = about to enter shop
+NesInternalRam:0051:shop_id
+NesInternalRam:0052:tileprop_now:special tile properties that we're on (tileprop isn't necessarily what we're standing on)
+NesInternalRam:0053:ow_tile:OWTP_DOCKSHIP=$20  OWTP_FOREST=$10  OWTP_SPEC_CHIME=$40\nOWTP_SPEC_CARAVAN=$80  OWTP_SPEC_FLOATER=$C0  OWTP_SPEC_MASK=$C0
+NesInternalRam:0054:ppu_dest:2 bytes
+NesInternalRam:0056:dlgflg_reentermap:flag to indicate the map needs re-entering due to dialogue (Bahamut/class change)
+NesInternalRam:0057:cur_bank
+NesInternalRam:0058:ret_bank
+NesInternalRam:0060:format_buf:7 bytes (5A-60) -- must not cross page bound
+NesInternalRam:0061:dlg_itemid:Also used as shutter_a, lu_cursor, mm_bplo, equipmenu_tmp, joy_prevdir.
+NesInternalRam:0062:cursor:Also used as theend_src, shutter_b, lu_cursor2, mm_bphi, intro_ataddr.
+NesInternalRam:0063:cursor_max:Also used as lu_mode, intro_atbyte, cursor2.
+NesInternalRam:0064:hp_recovery:Also used as lu_joyprev, intro_color, mg_slidespr, namecurs_x, shopcurs_x, eq_modecurs, minimap_ptr.
+NesInternalRam:0065:mp_required:Also used as namecurs_y, shopcurs_y, story_credits.
+NesInternalRam:0066:shop_type:Also used as submenu_targ, story_page, equipoffset.
+NesInternalRam:0067:char_index:Also used as story_timer, draweq_stradd, mm_pixrow, talkobj.
+NesInternalRam:0068:sm_player_x:player X/Y position on standard map. Only used for NPC collision detection
+NesInternalRam:0069:sm_player_y
+NesInternalRam:006A:btlformation:BTL_VAMPIRE=$7C  BTL_ASTOS=$7D  BTL_BIKKE=$7E\nBTL_GARLAND=$7F
+NesInternalRam:006B:enCHRpage
+NesInternalRam:006C:altareffect:flag to indicate altar effect is to occur (screen shaking, monochrome diagonal window thing)
+NesInternalRam:007C:dlgmusic_backup:backup music track for restoring music after the dialogue box changes it
+NesInternalRam:007D:dlgsfx:flag to indicate to play a sound effect after opening dialogue box. 0=no sfx, 1=fanfare, else=treasure
+NesInternalRam:007E:sq2_sfx
+NesInternalRam:007F:descboxopen
+NesInternalRam:0080:btl_ib_charstat_ptr:Also used as btlptr, lvlup_curexp.
+NesInternalRam:0082:btl_ob_charstat_ptr:Also used as lvlup_exptoadv.
+NesInternalRam:0084:lvlup_chmagic:2 byte pointer to character's magic data
+NesInternalRam:0086:lvlup_chstats:2 byte pointer to character's OB stats
+NesInternalRam:0088:battlereward:3 bytes. Note that while this var is 3 bytes, this stop behaving properly
+NesInternalRam:008C:btldraw_blockptrstart
+NesInternalRam:008E:btldraw_blockptrend
+NesInternalRam:0090:btltmp:Also used as btl_entityptr_ibram, btldraw_src, btlsfx_frontseat.
+NesInternalRam:0092:btl_entityptr_obrom:Also used as btldraw_dst.
+NesInternalRam:0094:btldraw_subsrc:source pointer of substring\nAlso used as btlsfx_framectr.
+NesInternalRam:0098:btl_magdataptr_low:Also used as btl_magdataptr, btlsfxsq2_len.
+NesInternalRam:0099:btl_magdataptr_high:Also used as btlsfxnse_len.
+NesInternalRam:009A:btlsfxsq2_framectr
+NesInternalRam:009B:btlsfxnse_framectr
+NesInternalRam:009C:btlsfxsq2_ptr
+NesInternalRam:009E:btlsfxnse_ptr
+NesInternalRam:009F:btldraw_max:maximum characters to draw
+NesInternalRam:00B0:ch_scoreptr:Channel record offsets apply to square 1 at $B0, square 2 at $C0 and triangle at $D0.\nCHAN_START=$B0  CHAN_BYTES=$10  CHAN_SQ1=$B0\nCHAN_SQ2=$C0  CHAN_TRI=$D0  CHAN_STOP=$E0
+NesInternalRam:00B2:ch_envptr:ptr to start of env data
+NesInternalRam:00B4:ch_envpos:pos in env data (00-1F)
+NesInternalRam:00B5:ch_lenctr:counter for score data (note length)
+NesInternalRam:00B6:ch_frqtblptr:pointer to freq table (changes per octave)
+NesInternalRam:00B8:ch_lentblptr:pointer to length table (changes per tempo)
+NesInternalRam:00BA:ch_envrate:rate/speed of env table traversal
+NesInternalRam:00BB:ch_envrem:remaining "fraction" of env data (3 bits of fraction)
+NesInternalRam:00BC:ch_vol:output volume
+NesInternalRam:00BD:ch_loopctr:remaining loop counter
+NesInternalRam:00BE:ch_freq:output freq. High bit set marks byte has been written (don't rewrite to reset duty)
+NesInternalRam:00F0:framecounter:2 bytes
+NesInternalRam:00F4:npcdir_seed:RNG seed for determining direction for NPCs to walk
+NesInternalRam:00F5:battlestep
+NesInternalRam:00F6:battlestep_sign
+NesInternalRam:00F7:battlecounter
+NesInternalRam:00F8:battlerate:X/256 chance of a random encounter occuring (SM only apparently)
+NesInternalRam:00F9:startintrocheck
+NesInternalRam:00FA:respondrate
+NesInternalRam:00FD:NTsoft2000:same as soft2000, but used to track coarse NT scroll
+NesInternalRam:00FE:unk_FE
+NesInternalRam:00FF:soft2000
+NesInternalRam:0100:unk_0100
+NesInternalRam:0110:tmp_hi
+NesInternalRam:0200:oam:256 bytes -- must be on page bound\nAlso used as oam_y.
+NesInternalRam:0201:oam_t
+NesInternalRam:0202:oam_a
+NesInternalRam:0203:oam_x
+NesInternalRam:0300:str_buf:$39 bytes at least -- buffer must not cross page\nAlso used as puzzle, item_box, ptygen, ptygen_class.
+NesInternalRam:0302:ptygen_name
+NesInternalRam:0306:ptygen_name_x
+NesInternalRam:0307:ptygen_name_y
+NesInternalRam:0308:ptygen_class_x
+NesInternalRam:0309:ptygen_class_y
+NesInternalRam:030A:shop_charindex:Also used as ptygen_spr_x.
+NesInternalRam:030B:shop_spell:Also used as ptygen_spr_y.
+NesInternalRam:030C:shop_curitem:Also used as ptygen_box_x.
+NesInternalRam:030D:ptygen_box_y
+NesInternalRam:030E:shop_curprice:2 shared bytes\nAlso used as ptygen_curs_x.
+NesInternalRam:030F:ptygen_curs_y
+NesInternalRam:03C0:cur_pal:32 bytes
+NesInternalRam:03E0:inroom_pal:16 bytes
+NesInternalRam:03F0:tmp_pal:16 bytes
+NesInternalRam:0400:tileset_data:$400 bytes -- must be on page bound\nAlso used as tileset_prop.
+NesInternalRam:0500:tsa_ul:128 bytes\nAlso used as mm_drawbuf.
+NesInternalRam:0580:tsa_ur:128 bytes
+NesInternalRam:0600:tsa_dl:128 bytes\nAlso used as mm_mapbuf.
+NesInternalRam:0680:tsa_dr:128 bytes
+NesInternalRam:0700:tsa_attr:128\nAlso used as mm_mapbuf2.
+NesInternalRam:0780:draw_buf:128\nAlso used as load_map_pal, draw_buf_ul.
+NesInternalRam:0790:draw_buf_ur
+NesInternalRam:07A0:draw_buf_dl
+NesInternalRam:07B0:draw_buf_dr
+NesInternalRam:07C0:draw_buf_attr
+NesInternalRam:07D0:draw_buf_at_hi
+NesInternalRam:07D2:unk_07D2
+NesInternalRam:07E0:draw_buf_at_lo
+NesInternalRam:07F0:draw_buf_at_msk
+NesSaveRam:0000:unsram:$400 bytes\nAlso used as ship_vis.
+NesSaveRam:0001:ship_x
+NesSaveRam:0002:ship_y
+NesSaveRam:0004:airship_vis
+NesSaveRam:0005:airship_x
+NesSaveRam:0006:airship_y
+NesSaveRam:0008:bridge_vis
+NesSaveRam:0009:bridge_x
+NesSaveRam:000A:bridge_y
+NesSaveRam:000C:canal_vis
+NesSaveRam:000D:canal_x
+NesSaveRam:000E:canal_y
+NesSaveRam:0010:unsram_ow_scroll_x
+NesSaveRam:0011:unsram_ow_scroll_y
+NesSaveRam:0012:has_canoe:Canoe ownership flag.
+NesSaveRam:0014:unsram_vehicle
+NesSaveRam:0016:bridgescene:00=hasn't happened yet. 01=happens when move is complete, 80=already has happened
+NesSaveRam:001C:gold:3 bytes
+NesSaveRam:0020:items
+NesSaveRam:0021:item_lute
+NesSaveRam:0022:item_crown
+NesSaveRam:0023:item_crystal
+NesSaveRam:0024:item_herb
+NesSaveRam:0025:item_mystickey
+NesSaveRam:0026:item_tnt
+NesSaveRam:0027:item_adamant
+NesSaveRam:0028:item_slab
+NesSaveRam:0029:item_ruby
+NesSaveRam:002A:item_rod
+NesSaveRam:002B:item_floater
+NesSaveRam:002C:item_chime
+NesSaveRam:002D:item_tail
+NesSaveRam:002E:item_cube
+NesSaveRam:002F:item_bottle
+NesSaveRam:0030:item_oxyale
+NesSaveRam:0031:orb_earth:The randomizer moves the Earth Orb from $6035 to $6031, the original item_canoe slot.\nAlso used as item_orb_start.
+NesSaveRam:0032:orb_fire
+NesSaveRam:0033:orb_water
+NesSaveRam:0034:orb_air
+NesSaveRam:0035:item_shard:Shard count after ShiftEarthOrbDown.
+NesSaveRam:0036:item_tent:First counted consumable.\nAlso used as item_qty_start.
+NesSaveRam:0037:item_cabin
+NesSaveRam:0038:item_house
+NesSaveRam:0039:item_heal
+NesSaveRam:003A:item_pure
+NesSaveRam:003B:item_soft
+NesSaveRam:003C:item_stop
+NesSaveRam:0100:ch_stats:Character stats at $6100, $6140, $6180 and $61C0. Each record starts with the class ID.\nAlso used as ch_class.
+NesSaveRam:0101:ch_ailments:AIL_DEAD=$01  AIL_STONE=$02  AIL_POISON=$04\nAIL_DARK=$08  AIL_STUN=$10  AIL_SLEEP=$20\nAIL_MUTE=$40  AIL_CONF=$80
+NesSaveRam:0102:ch_name:4 bytes
+NesSaveRam:0107:ch_exp:3 bytes
+NesSaveRam:010A:ch_curhp:2 bytes
+NesSaveRam:010C:ch_maxhp:2 bytes
+NesSaveRam:0110:ch_str
+NesSaveRam:0111:ch_agil
+NesSaveRam:0112:ch_int
+NesSaveRam:0113:ch_vit
+NesSaveRam:0114:ch_luck
+NesSaveRam:0116:ch_exptonext:Two-byte display value for experience needed to level up.
+NesSaveRam:0118:ch_weapons:Four weapon slots. Bit 7 marks equipped gear.
+NesSaveRam:011C:ch_armor:Four armor slots. Bit 7 marks equipped gear.
+NesSaveRam:0120:ch_dmg:Also used as ch_substats.
+NesSaveRam:0121:ch_hitrate
+NesSaveRam:0122:ch_absorb
+NesSaveRam:0123:ch_evade
+NesSaveRam:0124:ch_resist
+NesSaveRam:0125:ch_magdef
+NesSaveRam:0126:ch_level:Zero-based outside battle and one-based in battle.
+NesSaveRam:0200:game_flags:One flag byte per object or chest.\nGMFLG_OBJVISIBLE=$01  GMFLG_EVENT=$02  GMFLG_TCOPEN=$04
+NesSaveRam:0300:ch_magicdata:Spell and MP records at $6300, $6340, $6380 and $63C0.\nAlso used as ch_spells.
+NesSaveRam:0320:ch_curmp:Eight current MP counts, one per spell level.\nAlso used as ch_mp.
+NesSaveRam:0328:ch_maxmp:Eight maximum MP counts, one per spell level.
+NesSaveRam:0400:sram:$400 bytes
+NesSaveRam:04FD:sram_checksum
+NesSaveRam:04FE:sram_assert_55
+NesSaveRam:04FF:sram_assert_AA
+NesSaveRam:0800:btl_chstats:Four in-battle character records, $12 bytes each.\nAlso used as theend_drawbuf, btlch_slotindex.
+NesSaveRam:0801:btlch_class:CLS_FT=$00  CLS_TH=$01  CLS_BB=$02\nCLS_RM=$03  CLS_WM=$04  CLS_BM=$05\nCLS_KN=$06  CLS_NJ=$07  CLS_MA=$08\nCLS_RW=$09  CLS_WW=$0A  CLS_BW=$0B
+NesSaveRam:0802:btlch_ailments
+NesSaveRam:0803:btlch_hp
+NesSaveRam:0805:btlch_hitrate
+NesSaveRam:0806:btlch_magdef
+NesSaveRam:0807:btlch_evade
+NesSaveRam:0808:btlch_absorb
+NesSaveRam:0809:btlch_dmg
+NesSaveRam:080A:btlch_elemresist
+NesSaveRam:080B:btlch_numhitsmult
+NesSaveRam:080C:btlch_numhits
+NesSaveRam:080D:btlch_category:always 0 since players have no category assigned
+NesSaveRam:080E:btlch_elemweak:always 0 (players can't have weaknesses)
+NesSaveRam:080F:btlch_critrate
+NesSaveRam:0810:btlch_wepgfx
+NesSaveRam:0811:btlch_wepplt
+NesSaveRam:0848:btl_turnorder:$D entries (9 enemies + 4 characters)
+NesSaveRam:0856:btl_mathbuf:Two-byte values indexed by MATHBUF constants.\nAlso used as math_hitchance.\nMATHBUF_HITCHANCE = $00
+NesSaveRam:0858:math_basedamage:MATHBUF_BASEDAMAGE = $01
+NesSaveRam:085A:math_numhits:Also used as math_magrandhit.\nMATHBUF_NUMHITS = $02\nMATHBUF_MAGRANDHIT = $02
+NesSaveRam:085C:math_category:Also used as btlmag_spellconnected.\nMATHBUF_CATEGORY = $03
+NesSaveRam:085E:math_randhit:Also used as math_element.\nMATHBUF_ELEMENT = $04\nMATHBUF_RANDHIT = $04
+NesSaveRam:0860:math_dmgcalc:MATHBUF_DMGCALC = $05
+NesSaveRam:0862:math_critchance:MATHBUF_CRITCHANCE = $06
+NesSaveRam:0864:math_ailmentchance:MATHBUF_AILMENTCHANCE = $07
+NesSaveRam:0866:battle_ailmentrandchance
+NesSaveRam:086A:battle_hitsconnected:number of hits actually connected
+NesSaveRam:086B:battle_critsconnected
+NesSaveRam:086C:btl_attacker_strength:Also used as btlmag_attacker_unk686C.
+NesSaveRam:086D:btl_attacker_category:Also used as btlmag_defender_ailments.\nCATEGORY_UNKNOWN=$01  CATEGORY_DRAGON=$02  CATEGORY_GIANT=$04\nCATEGORY_UNDEAD=$08  CATEGORY_WERE=$10  CATEGORY_WATER=$20\nCATEGORY_MAGE=$40  CATEGORY_REGEN=$80
+NesSaveRam:086E:btlmag_effect:Also used as btl_attacker_element.
+NesSaveRam:086F:btl_attacker_hitrate
+NesSaveRam:0870:btlmag_hitrate:Also used as btl_attacker_numhitsmult.
+NesSaveRam:0871:btl_attacker_numhits
+NesSaveRam:0872:btlmag_defender_magdef:Also used as btl_attacker_critrate.
+NesSaveRam:0873:btl_attacker_attackailment:Also used as btlmag_defender_unknownRawInit0.
 NesSaveRam:0874:btlmag_effectivity
-NesSaveRam:0879:btl_defender_absorb
-NesSaveRam:087A:btl_defender_magdef
+NesSaveRam:0875:btlmag_attacker_unk6875:Enemy: ai Player: damage
+NesSaveRam:0876:eob_gp_reward:Also used as btl_defender_category, btlmag_defender_elemweakness.
+NesSaveRam:0877:btl_defender_elemweakness:Also used as btlmag_defender_elemresist.
+NesSaveRam:0878:eob_exp_reward:Also used as btl_defender_evade, btlmag_element.
+NesSaveRam:0879:btl_defender_absorb:Also used as btlmag_attacker_unk6879.
+NesSaveRam:087A:btl_defender_magdef:Also used as btlmag_defender_hp.\nMATHBUF_MAGDEFENDERHP = $12
+NesSaveRam:087B:btl_defender_elemresist
+NesSaveRam:087C:btl_defender_hp:MATHBUF_DEFENDERHP = $13
+NesSaveRam:087D:btlmag_defender_numhitsmult
+NesSaveRam:087E:btlmag_defender_morale
 NesSaveRam:087F:btlmag_defender_absorb
-NesSaveRam:0C8C:btl_attackid
+NesSaveRam:0880:btl_attacker_graphic:the graphic used for an attack\nAlso used as btlmag_defender_hpmax.\nMATHBUF_MAGDEFENDERMAXHP = $15
+NesSaveRam:0881:btl_attacker_varplt:The variable palette color used for an attack
+NesSaveRam:0882:battle_totaldamage:Also used as btlmag_defender_strength.\nMATHBUF_TOTALDAMAGE = $16
+NesSaveRam:0883:btlmag_attacker_unk6883:Enemy: 0 Player: level
+NesSaveRam:0884:battle_attacker_index:Also used as btlmag_attacker_unk6884.
+NesSaveRam:0885:battle_defender_index:Defender index used for battle output.\nAlso used as btlmag_defender_evade.
+NesSaveRam:0886:btlmag_defender_category
+NesSaveRam:0887:battle_defenderisplayer:nonzero if player is defending, zero if enemy is defending
+NesSaveRam:0888:btl_attacker_ailments
+NesSaveRam:0889:btl_defender_ailments:Ailments shown in battle output.
+NesSaveRam:088A:btl_rngstate:State of RNG used for in-battle
+NesSaveRam:088B:btltmp_divLo
+NesSaveRam:088C:btltmp_divHi
+NesSaveRam:088D:btltmp_divV
+NesSaveRam:088E:btl_curturn:current turn (index for btl_turnorder)
+NesSaveRam:088F:btl_charcmdbuf:Four bytes per character for command, effect ID, target and padding.
+NesSaveRam:089F:btl_charcmditem:Also used as char_order_buf.
+NesSaveRam:08A3:btl_charcmdconsumetype
+NesSaveRam:08A7:btl_charcmdconsumeid
+NesSaveRam:08AF:btl8x8spr_x:X coord
+NesSaveRam:08B1:btl8x8spr_y:Y coord
+NesSaveRam:08B3:btl_input:Also used as btl8x8spr_a, btl_tmpindex, btltmp_multA, btltmp_boxleft.
+NesSaveRam:08B4:btl_tmpchar:temporary holder for a 0-based character index\nAlso used as btl8x8spr_t, btltmp_multB, btltmp_boxcenter.
+NesSaveRam:08B5:btl8x8spr_i:slot to draw to (00-3F)\nAlso used as btltmp_multC, btltmp_boxright.
+NesSaveRam:08B7:btl_soft2000:soft copy of $2000 used in battles
+NesSaveRam:08B8:btl_soft2001:soft copy of $2001 used in battles
+NesSaveRam:08BA:btlbox_blockdata
+NesSaveRam:091E:btl_msgbuffer:$180 bytes ($0C rows * $20 bytes per row)
+NesSaveRam:0A9E:btl_msgdraw_hdr
+NesSaveRam:0A9F:btl_msgdraw_x
+NesSaveRam:0AA0:btl_msgdraw_y
+NesSaveRam:0AA1:btl_msgdraw_width:Also used as btl_msgdraw_srcptr.
+NesSaveRam:0AA2:btl_msgdraw_height
+NesSaveRam:0AA3:btl_msgdraw_blockcount:the number of blocks drawn
+NesSaveRam:0AA6:btlinput_prevstate:prev state for input\nAlso used as eobbox_slotid.
+NesSaveRam:0AA7:inputdelaycounter:counter to delay multiple-input processing when holding a direction\nAlso used as eobbox_textid.
+NesSaveRam:0AA9:btl_animatingchar:the character currently being animated (0-3)
+NesSaveRam:0AAA:btlcurs_x:battle cursor X position (menu position, not pixel position)\nAlso used as btlcurs.
+NesSaveRam:0AAB:btlcurs_y:battle cursor Y position (menu position, not pixel position)\nAlso used as btlcurs_max.
+NesSaveRam:0AAC:btlcurs_positions:Two bytes per entry for the cursor pixel coordinates.
+NesSaveRam:0AD1:btl_drawflagsA:bits 0-3 = set to indicate character should be drawn as dead
+NesSaveRam:0AD2:btl_drawflagsB:bits 0-4 = set to indicate character should be drawn as stone
+NesSaveRam:0AD3:btl_chardrawinfo:$10 bytes, 4 bytes for each character\nAlso used as btl_chardraw_x.
+NesSaveRam:0AD4:btl_chardraw_y
+NesSaveRam:0AD5:btl_chardraw_gfxset
+NesSaveRam:0AD6:btl_chardraw_pose:CHARPOSE_STAND=$00  CHARPOSE_WALK=$04  CHARPOSE_ATTACK_B=$08\nCHARPOSE_ATTACK_F=$0C  CHARPOSE_CHEER=$10  CHARPOSE_CHEER_2=$14\nCHARPOSE_CROUCH=$18  CHARPOSE_CROUCH_2=$1C
+NesSaveRam:0AE3:btlcursspr_x
+NesSaveRam:0AE4:btlcursspr_y
+NesSaveRam:0AE5:btlattackspr_x
+NesSaveRam:0AE6:btlattackspr_y
+NesSaveRam:0AE7:btlattackspr_t:indicate which tile to draw for the weapon graphic
+NesSaveRam:0AE8:btlattackspr_pose:for weapons, 0 or 8 to indicate whether or not to flip it
+NesSaveRam:0AE9:btlattackspr_gfx:copied to 't' prior to drawing. Indicates which graphic to use
+NesSaveRam:0AEA:btlattackspr_wepmag:0 for drawing the weapon, 1 for drawing the magic
+NesSaveRam:0AED:btlattackspr_hidell:nonzero to hide the lower-left tile of the attack graphic
+NesSaveRam:0AEE:btlattackspr_nodraw:Nonzero hides the weapon or magic sprite.
+NesSaveRam:0AEF:btltmp_targetlist:temporary buffer (9 entries) containing possible targets
+NesSaveRam:0AF8:btl_combatboxcount:the number of combat boxes that have been drawn
+NesSaveRam:0AFA:btl_unfmtcbtbox_buffer:$80 bytes total, $10 bytes for each combat box.
+NesSaveRam:0B7A:btlcmd_curchar:the current character inputting battle commands (0-3)
+NesSaveRam:0B7B:btlcmd_target:Selected enemy slot.
+NesSaveRam:0B7E:btlcmd_magicgfx:2 bytes per character. [0] = graphic to draw, [1] = palette to use
+NesSaveRam:0B86:btl_result:0 = ongoing, 1 = defeat, 2 = victory, 3 = fled, $FF = delay exit after fadeout.
+NesSaveRam:0B87:btl_usepalette:$20 bytes - the palette that is actually displayed (after fade effects)
+NesSaveRam:0BA7:btl_followupmusic:song to play in battle after current song finishes. Moved to music_track
+NesSaveRam:0BA8:btl_charattrib:attributes to use when drawing charcters in battle (4 bytes, 1 for each)
+NesSaveRam:0BAC:btl_responddelay
+NesSaveRam:0BAE:btl_strikingfirst:nonzero if players are striking first. Zero otherwise
+NesSaveRam:0BAF:btl_potion_heal:Battle count for Heal potions. Can differ from item_heal after a command is interrupted.
+NesSaveRam:0BB0:btl_potion_pure:Battle count for Pure potions. Can differ from item_pure after a command is interrupted.
+NesSaveRam:0BB1:battle_bank:The bank to jump back to for setting up battles
+NesSaveRam:0BB2:btl_smallslots:Number of small enemy slots available
+NesSaveRam:0BB3:btl_largeslots:Number of large slots available. Must immediately follow smallslots
+NesSaveRam:0BB6:btl_enemyeffect:Zero draws an explosion. A nonzero value erases the enemy.
+NesSaveRam:0BB7:btl_enemyIDs:9 entries of enemy IDs
+NesSaveRam:0BC0:btl_enemygfxplt:9 entries of enemy graphic and palette assignment (graphic in high 2 bits, plt in low bit)
+NesSaveRam:0BC9:btl_enemyroster:4 bytes of enemy IDs printed in the main battle menu, showing enemies in the fight
+NesSaveRam:0BCD:btl_attacker_alt:Copy of btl_attacker.
+NesSaveRam:0BCF:btl_randomplayer:set by GetRandomPlayerTarget (0-3)
+NesSaveRam:0BD3:btl_enemystats:Nine enemy records, $14 bytes each. Field offsets differ from ROM enemy data.\nAlso used as en_romptr.
+NesSaveRam:0BD5:en_hp:2 bytes
+NesSaveRam:0BD7:en_defense
+NesSaveRam:0BD8:en_numhitsmult
+NesSaveRam:0BD9:en_ailments
+NesSaveRam:0BDA:en_aimagpos
+NesSaveRam:0BDB:en_aiatkpos
+NesSaveRam:0BDC:en_morale
+NesSaveRam:0BDD:en_evade
+NesSaveRam:0BDE:en_strength
+NesSaveRam:0BDF:en_ai
+NesSaveRam:0BE0:en_exp:2 bytes
+NesSaveRam:0BE2:en_gp:2 bytes
+NesSaveRam:0BE4:en_enemyid
+NesSaveRam:0BE5:en_unknown12:low byte of HP max
+NesSaveRam:0BE6:en_unknown13
+NesSaveRam:0C00:lutmp_ch_stats:Also used as bigstr_buf.
+NesSaveRam:0C88:btl_tmppltassign:temporary value to assign palette to enemies in a formation
+NesSaveRam:0C89:btl_attacker
+NesSaveRam:0C8A:btl_defender
+NesSaveRam:0C8B:btl_combatboxcount_alt:Alternate combat box counter.
+NesSaveRam:0C8C:btl_attackid:>= $42 for enemy attacks
+NesSaveRam:0C8F:btlmag_magicsource:0=magic, 1=drink, 2=item
+NesSaveRam:0C90:btlmag_ailment_orig:Original ailments before the spell effect.
+NesSaveRam:0C92:btl_battletype:0=9 small, 1=4 large, 2=mix, 3=fiend, 4=chaos
+NesSaveRam:0C93:btl_enemycount:count of the number of enemies being generated for a battle
+NesSaveRam:0C94:btltmp_attr:$40 bytes of attribute data for the battle setup
+NesSaveRam:0CD4:btl_stringoutputbuf:output buffer where decoded strings are printed
+NesSaveRam:0D00:lutmp_ch_magic
+NesSaveRam:0D14:explode_min_x
+NesSaveRam:0D15:explode_min_y
+NesSaveRam:0D16:explode_max_x
+NesSaveRam:0D17:explode_max_y
+NesSaveRam:0D18:explode_count
+NesSaveRam:0D19:btltmp_altmsgbuffer
+NesSaveRam:0D2C:btltmp_attackerbuffer
+NesSaveRam:0D34:btl_palettes:$20 bytes
+NesSaveRam:0D54:btl_stringbuf:$20 byte buffer to contain string data for printing
+NesSaveRam:0D74:btltmp_backseat:$10 byte buffer -- backup of btltmp
+NesSaveRam:0D84:btl_formdata:$10 bytes (formation data as appears in ROM)\nAlso used as btlform_type.
+NesSaveRam:0D85:btlform_engfx:graphic assignment (2 bits per enemy)
+NesSaveRam:0D86:btlform_enids:enemy IDs (4 bytes)
+NesSaveRam:0D8A:btlform_enqty:enemy quantities (4 bytes)
+NesSaveRam:0D8E:btlform_plts:palettes for this battle (2 bytes)
+NesSaveRam:0D90:btlform_surprise:surprise rate
+NesSaveRam:0D91:btlform_enplt:High nibble selects enemy palettes. Bit 0 prevents running.\nAlso used as btlform_norun.
+NesSaveRam:0D92:btlform_enqtyB:enemy quantities for B formation (2 bytes)
+NesSaveRam:0D94:btlmag_fakeout_ailments:Temporary ailments used by Battle_DoTurn.
+NesSaveRam:0D95:btlmag_fakeout_defindex:Temporary defender index used by Battle_DoTurn.
+NesSaveRam:0D96:btlmag_fakeout_defplayer
+NesSaveRam:0D97:btlsfx_backseat:Backup of battle sound effects while zero page is in use.
+NesSaveRam:0DA7:btlmag_playerhitsfx:sound effect to play when magic hits player
+NesSaveRam:0DB0:btltmp_smallslotpos
+NesSaveRam:0F00:mapobj:Map object records, $10 bytes each.\nAlso used as mapobj_id.
+NesSaveRam:0F01:mapobj_flgs:Map object flags.
+NesSaveRam:0F02:mapobj_physX:flags: $80=inroom $40=don't move
+NesSaveRam:0F03:mapobj_physY
+NesSaveRam:0F04:mapobj_gfxX
+NesSaveRam:0F05:mapobj_gfxY
+NesSaveRam:0F06:mapobj_ctrX
+NesSaveRam:0F07:mapobj_ctrY
+NesSaveRam:0F08:mapobj_spdX
+NesSaveRam:0F09:mapobj_spdY
+NesSaveRam:0F0A:mapobj_rawid
+NesSaveRam:0F0B:mapobj_movectr
+NesSaveRam:0F0C:mapobj_face
+NesSaveRam:0F0D:mapobj_pl:bit 7 = talking to player (changes facing), other bits = being shoved by player
+NesSaveRam:0F0E:mapobj_tsaptr
+NesSaveRam:1000:mapdata:Map data aligned to a $1000-byte boundary.\nAlso used as mm_decorchr.\nMAPTILE_CLOSEDDOOR=$36  MAPTILE_OPENDOOR=$37  MAPTILE_LOCKEDDOOR=$3B
+NesSaveRam:1300:mm_titlechr:$280 bytes -- should be on page bound, shared
