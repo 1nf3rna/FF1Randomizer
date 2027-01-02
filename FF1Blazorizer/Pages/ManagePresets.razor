@@ -50,20 +50,33 @@
                 Unpublish a scheduled event before renaming or archiving its file.</p>
         </fieldset>
         <h3>Current files</h3>
+        @if (entries.Any(e => e.Issue != null))
+        {
+            <p>Presets marked <strong>Needs repair</strong> are hidden from players. Download the JSON,
+                fix the reported problem, then upload it under the same filename and destination.
+                Scheduled events return to their original position when fixed.</p>
+        }
         @foreach (var entry in entries.Where(e => e.Version == null))
         {
             <div class="file-row" @key="entry">
                 <strong>@Label(entry)</strong>
-                <span>@(entry.Published ? "Published" : "Unlisted")</span>
+                @if (entry.Issue != null)
+                {
+                    <span><strong>Needs repair</strong> — @entry.Issue</span>
+                }
+                else
+                {
+                    <span>@(entry.Published ? "Published" : "Unlisted")</span>
+                }
                 <a href="@PathFor(entry)" download="@entry.File">Download</a>
                 @if (entry.File != "current_events.json")
                 {
-                    if (entry.Scope == "starter" || !entry.Published)
+                    if (entry.Scope == "starter" || (!entry.Published && !entry.Scheduled))
                     {
                         <button disabled="@busy" @onclick='() => Change(entry, "rename")'>Rename</button>
                         <button disabled="@busy" @onclick='() => Change(entry, "archive")'>Archive</button>
                     }
-                    if (entry.Published)
+                    if (entry.Published || entry.Scheduled)
                     {
                         <button disabled="@busy" @onclick='() => Change(entry, "unpublish")'>Unpublish</button>
                     }
@@ -86,7 +99,7 @@
 
 @code {
     record Session(string Id, string Token, Entry[] Entries);
-    record Entry(string Scope, string File, string Version, bool Published);
+    record Entry(string Scope, string File, string Version, bool Published, string Issue = null, bool Scheduled = false);
     string Api => Configuration["PresetServiceUrl"]?.TrimEnd('/');
     string LatestManager => new Uri(Navigation.ToAbsoluteUri(Api), "/manage-presets").AbsoluteUri;
     Session session;
