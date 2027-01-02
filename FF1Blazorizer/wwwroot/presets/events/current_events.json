@@ -1,0 +1,18 @@
+{
+	"current": [
+		{
+			"name": "Duckling Derby",
+			"files": ["2027_Duck_Derby_Week_1.json"]
+		},
+		{
+			"name": "Spring Tournament",
+			"files": ["2027_Spring_Week_4.json"]
+		},
+		{
+			"name": "FFRxALTTPR AP Tournament 2026",
+			"files": ["2026_FFRxALTTPR.json"]
+		}
+	],
+	"weekly": ["2027_1_Duckling.json", "2027_1_Async.json"],
+	"monthly": ["2027_January_Challenge.json", "2027_January_Spoiler.json"]
+}
