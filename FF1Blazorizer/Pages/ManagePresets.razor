@@ -39,9 +39,8 @@
             </label>
             <InputFile accept=".json" OnChange="SelectFile" />
             <button disabled="@(upload == null)" @onclick="Publish">Upload or replace</button>
-            <p>The preset’s <code>Name</code> must match its filename without <code>.json</code>.
-                Spaces and underscores are interchangeable. Capitalization must match.
-                Renaming a preset updates <code>Name</code>.</p>
+            <p>The preset’s <code>Name</code> can differ from the filename.
+                Renaming the file keeps <code>Name</code> unchanged.</p>
             <p>Upload event presets first, then publish current_events.json to list them.
                 Unpublish a scheduled event before renaming or archiving its file.</p>
         </fieldset>
