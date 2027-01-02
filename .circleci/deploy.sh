@@ -1,9 +1,7 @@
 #!/bin/bash
 set -e
-set -x
 
-
-config=$(jq -r ".branchConfig | map(select(if .branch == \"default\" then true elif .branch == \"${CIRCLE_BRANCH}\" then true else false end)) | .[0]" .circleci/configs/config.json)
+config=$(jq -ce --arg branch "$CIRCLE_BRANCH" '.branchConfig | (map(select(.branch == $branch))[0] // map(select(.branch == "default"))[0])' .circleci/configs/config.json)
 branch=$(echo "$config" | jq -r ".branch")
 netlifyID=$(echo "$config" | jq -r ".netlifyID")
 deployPreview=$(echo "$config" | jq -r ".deployPreview")
@@ -23,7 +21,7 @@ deployPreview=$(echo "$config" | jq -r ".deployPreview")
 
 export NODE_VERSION=22.22.1
 if "$deployPreview"; then
-    deploy_response=$(netlify deploy --json --dir=/root/ff1randomizer/FF1Blazorizer/output/wwwroot --site="$netlifyID")
+    deploy_response=$(netlify deploy --no-build --json --dir=FF1Blazorizer/output/wwwroot --site="$netlifyID")
     url=$(echo "$deploy_response" | jq -r ".deploy_url")
 
     GH_USER=FFRDevops
@@ -39,7 +37,7 @@ if "$deployPreview"; then
     curl -X POST -H "Accept: application/vnd.github.v3+json" -H "Content-Type:application/json" "$pr_comment_url" -u $GH_USER:"$GH_API" -d "$post_data"
 else
     if [ "$branch" = "master" ]; then
-	version=$(grep " Version.*" /root/ff1randomizer/FF1Lib/FFRVersion.cs | grep -Eo "[0-9\.]+" | tr '.' '-')
+	version=$(grep " Version.*" FF1Lib/FFRVersion.cs | grep -Eo "[0-9\.]+" | tr '.' '-')
     elif [ "$branch" = "dev" ]; then
 	version=beta-$(echo "$CIRCLE_SHA1" | cut -c1-8)
     else
@@ -57,6 +55,9 @@ else
     	exit 1
     fi
 
+    # Check access to the stable catalog before creating the versioned site.
+    npm ci --prefix FF1Blazorizer/output --ignore-scripts --no-audit --no-fund
+    node FF1Blazorizer/output/lib/publish.mjs prepare "$netlifyID" "$version"
     createdSite=$(curl --location --request POST 'https://api.netlify.com/api/v1/sites' \
     		       --header "Authorization: Bearer ${NETLIFY_AUTH_TOKEN}" \
     		       --header 'Content-Type: application/json' \
@@ -64,27 +65,34 @@ else
 
 
     errors=$(echo "$createdSite" | jq ".errors")
-    if [ "$errors" -ne "null" ]; then
+    if [ "$errors" != "null" ]; then
     	echo "errors encountered while creating site:"
     	echo "$errors"
     	exit 2
     fi
 
-    id=$(echo "$createdSite" | jq -r ".site_id")
+    id=$(echo "$createdSite" | jq -er ".site_id // .id")
     echo "$id"
 
-    # Deploy the instanced site
-    netlify deploy --dir=/root/ff1randomizer/FF1Blazorizer/output/wwwroot --prod --site="$id"
+    netlify deploy --no-build --dir=FF1Blazorizer/output/wwwroot --prod --site="$id"
 
+    cd FF1Blazorizer/output
+    site=wwwroot
+    for extension in br gz; do
+        if [ -f "$site/index.html.$extension" ]; then
+            rm "$site/index.html.$extension"
+        fi
+    done
+    printf '/manage-presets https://%s.finalfantasyrandomizer.com/manage-presets 302\n' "$version" > "$site/_redirects"
     # Copy over index.redirect.html, this will make the front page of
     # either the main site or the beta site to redirect to the
     # instanced site that we just deployed.
-    cp /root/ff1randomizer/FF1Blazorizer/output/wwwroot/index.redirect.html /root/ff1randomizer/FF1Blazorizer/output/wwwroot/index.html
-    sed -i "s/VERSION/${version}/" /root/ff1randomizer/FF1Blazorizer/output/wwwroot/index.html
+    sed "s/VERSION/${version}/g" "$site/index.redirect.html" > "$site/index.html"
 
     # Also record version into a simple file that we can fetch to find out the latest version.
-    echo "${version}" > /root/ff1randomizer/FF1Blazorizer/output/wwwroot/version
+    echo "${version}" > "$site/version"
 
-    # Deploy with the redirect version of index.html
-    netlify deploy --dir=/root/ff1randomizer/FF1Blazorizer/output/wwwroot --prod --site="$netlifyID"
+    # Only a successful stable deploy may retire the outgoing catalog.
+    netlify deploy --no-build --dir="$site" --functions=functions --prod --site="$netlifyID"
+    node lib/publish.mjs activate "$netlifyID" "$version"
 fi
