@@ -1,0 +1,13 @@
+{
+  "name": "ff1-preset-service",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "iron-session": "^9.1.1",
+    "jsonc-parser": "^3.3.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
