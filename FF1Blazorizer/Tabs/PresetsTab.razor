@@ -11,9 +11,9 @@
 	@if (IsOpen)
 	{
 		<div class="col1 full preset-catalog">
-			@if (!string.IsNullOrEmpty(managementUrl))
+			@if (!string.IsNullOrEmpty(catalogUrl) && catalog?.Locked != true)
 			{
-				<a href="@managementUrl">Manage presets</a>
+				<a href="manage-presets">Manage presets</a>
 			}
 			<h4>Getting Started</h4>
 			@if (catalogMessage != null)
@@ -111,10 +111,9 @@
 
 	private string selectedPresetId = "";
 
-	private sealed record Catalog(string[] Presets, EventGroup[] Groups, string[] Weekly, string[] Monthly, bool Offline, string Revision, bool SelectionChanged);
+	private sealed record Catalog(string[] Presets, EventGroup[] Groups, string[] Weekly, string[] Monthly, bool Offline, string Revision, bool SelectionChanged, bool Locked);
 	private sealed record EventGroup(string Name, string[] Files);
 	private string catalogUrl;
-	private string managementUrl;
 	private Catalog catalog;
 	private string catalogMessage;
 	private string selectedFile = "";
@@ -135,10 +134,6 @@
 	protected override async Task OnInitializedAsync()
 	{
 		catalogUrl = Configuration["PresetServiceUrl"];
-		if (!string.IsNullOrEmpty(catalogUrl))
-		{
-			managementUrl = Configuration["PresetManagementUrl"] ?? "manage-presets";
-		}
 
 		if (loadDefault)
 		{
@@ -150,7 +145,7 @@
 
 		await RefreshCatalog();
 		StateHasChanged();
-		if (!disposed && !string.IsNullOrEmpty(catalogUrl))
+		if (!disposed && !string.IsNullOrEmpty(catalogUrl) && catalog?.Locked != true)
 		{
 			listener = DotNetObjectReference.Create(this);
 			watcher = await JSRuntime.InvokeAsync<IJSObjectReference>("watchPresets", catalogUrl, listener);
