@@ -1,5 +1,6 @@
 {
 	"Name": "NOverworld",
+	"Description": "Removes the overworld from the game - towns and dungeons are connected directly by stairs and warps.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

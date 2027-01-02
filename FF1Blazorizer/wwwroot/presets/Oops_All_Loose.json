@@ -1,5 +1,6 @@
 {
 	"Name": "Oops All Loose",
+	"Description": "All key items are loose, which means they can be found in any chest.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

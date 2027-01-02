@@ -1,5 +1,6 @@
 {
 	"Name": "Shard Hunt",
+	"Description": "Instead of lighting 4 Orbs, you must find 28 Shards to unlock the Temple of Fiends.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

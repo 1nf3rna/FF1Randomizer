@@ -1,5 +1,6 @@
 {
 	"Name": "Improved Vanilla",
+	"Description": "Applies the bugfixes and quality-of-life improvements to the base game, but does not randomize anything.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

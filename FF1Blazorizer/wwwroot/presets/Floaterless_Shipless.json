@@ -1,5 +1,6 @@
 {
   "Name": "Floaterless & Shipless",
+  "Description": "Removes the Floater from the game, and puts the Ship in drydock. Map edits allow you to walk or canoe to every overworld location.",
   "Flags": {
     "StartingEquipmentMasamune": false,
     "StartingEquipmentKatana": false,

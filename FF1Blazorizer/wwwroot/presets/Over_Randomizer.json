@@ -1,5 +1,6 @@
 {
 	"Name": "Over Randomizer",
+	"Description": "The randomizer will give you entirely new weapons, armor, spells, enemies, and bosses.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

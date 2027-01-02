@@ -1,5 +1,6 @@
 {
 	"Name": "Beginner",
+	"Description": "Introduction to the randomizer, and the basis for most of the other presets.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

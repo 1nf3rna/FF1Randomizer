@@ -1,5 +1,6 @@
 {
 	"Name": "Entrance and Floor Shuffle",
+	"Description": "Overworld entrances (except for towns) are shuffled together, as are cave and dungeon floors.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

@@ -1,5 +1,6 @@
 {
 	"Name": "Floaterless",
+	"Description": "Removes the Floater from the game, so you can't get the airship, but adds new docks so you can get everywhere you need to go.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

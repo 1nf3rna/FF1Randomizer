@@ -1,5 +1,6 @@
 {
 	"Name": "Deep Dungeon",
+	"Description": "Turn Coneria Castle into a 52-floor completely procedurally generated dungeon, leading to Chaos.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

@@ -1,5 +1,6 @@
 {
 	"Name": "Hidden Chaos",
+	"Description": "Chaos is hidden in a random chest and must be found to be defeated.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

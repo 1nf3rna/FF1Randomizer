@@ -1,5 +1,6 @@
 {
 	"Name": "Chaos Rush",
+	"Description": "You can enter the final dungeon immediately at the start of the game.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

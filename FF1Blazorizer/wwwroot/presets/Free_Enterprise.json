@@ -1,5 +1,6 @@
 {
 	"Name": "Free Enterprise",
+	"Description": "All bosses rush modeled after the open world gameplay style of FF4: Free Enterprise.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

@@ -1,5 +1,6 @@
 {
 	"Name": "Procgen Overworld",
+	"Description": "Explore a completely new, randomly generated overworld.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

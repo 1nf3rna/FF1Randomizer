@@ -1,5 +1,6 @@
 {
 	"Name": "Lich\u0027s Revenge",
+	"Description": "Lich is having his revenge, unleashing his undead hordes upon the world!",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

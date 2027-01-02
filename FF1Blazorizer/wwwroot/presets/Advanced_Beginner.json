@@ -1,5 +1,6 @@
 {
   "Name": "Advanced Beginner",
+  "Description": "A beginner preset with a bit of difficulty added across the board.",
   "Flags": {
     "StartingEquipmentMasamune": false,
     "StartingEquipmentKatana": false,

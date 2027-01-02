@@ -1,5 +1,6 @@
 {
 	"Name": "Archipelago Advanced",
+	"Description": "A more challenging preset for the Archipelago multiworld experienced player.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,

@@ -1,5 +1,6 @@
 {
 	"Name": "Archipelago Basic",
+	"Description": "Basic preset for the Archipelago multiworld beginner.",
 	"Flags": {
 		"StartingEquipmentMasamune": false,
 		"StartingEquipmentKatana": false,
