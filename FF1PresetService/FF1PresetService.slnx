@@ -1,4 +1,3 @@
 <Solution>
   <Project Path="FF1PresetService.csproj" />
-  <Project Path="../FF1PresetService.Tests/FF1PresetService.Tests.csproj" />
 </Solution>
