@@ -91,7 +91,8 @@ async function loadPresetCatalog(url, selectedFile) {
             const selectionChanged = !!selectedFile &&
                 JSON.stringify(livePresets?.[selectedFile]) !== JSON.stringify(files[selectedFile]);
             livePresets = files;
-            return { ...catalog, selectionChanged, revision: response.headers.get('X-Preset-Revision') };
+            return { ...catalog, selectionChanged, revision: response.headers.get('X-Preset-Revision'),
+                locked: response.headers.get('X-Preset-Locked') === 'true' };
         } catch (error) {
             console.warn('Using bundled presets', error);
         }
@@ -114,6 +115,10 @@ function watchPresets(url, listener) {
         updates = updates.then(() => listener.invokeMethodAsync('CatalogChanged', event.data))
             .catch(error => console.warn('Preset update failed', error));
     };
+    source.addEventListener('locked', event => {
+        source.close();
+        source.onmessage(event);
+    });
     return { close: () => source.close() };
 }
 
@@ -181,9 +186,15 @@ function getScreenRightEdge() {
 }
 
 let newWorker;
-Blazor.start({}).then(() => {
-        // The stable management site must not install the versioned game's worker or update prompt.
-        if (location.pathname.replace(/\/$/, '') === '/manage-presets') return;
+if (location.protocol === 'http:') {
+        const secure = new URL(location.href);
+        secure.protocol = 'https:';
+        location.replace(secure.href);
+} else {
+        Blazor.start({}).then(onBlazorStarted);
+}
+
+function onBlazorStarted() {
         if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('/service-worker.js').then(reg => {
                         console.debug('service worker registered');
@@ -221,7 +232,7 @@ Blazor.start({}).then(() => {
         oReq.open("GET", "https://beta.finalfantasyrandomizer.com/version");
     }
     oReq.send();
-})
+}
 
 
 /**
