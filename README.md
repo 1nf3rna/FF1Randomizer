@@ -11,6 +11,7 @@ https://finalfantasyrandomizer.com
 The general project structure is as follows:
 
 - UI: FF1Blazorizer
+- [Live preset management and deployment](FF1PresetService/README.md)
 - Actual logic: FF1Lib
 - Desktop Application (Obsolete): FF1Randomizer
 - Command line FFR: FF1R
@@ -93,6 +94,8 @@ feature has unintended interactions with other features.
 1. [Download and install the .NET SDK](https://docs.microsoft.com/en-us/dotnet/core/install/linux)
 2. `cd FF1Blazorizer && dotnet publish -c Debug -o output`
 3. `cd output/wwwroot && python3 -m http.server 8000`
+
+For live presets, follow [local preset service setup](FF1PresetService/README.md#local-net-startup) in another terminal. The static site at `http://localhost:8000` reads the catalog and revision stream from `http://127.0.0.1:5080/api/presets`. Open [Manage presets](http://localhost:5080/manage-presets) on the service for local Discord sign-in. Remote management requires HTTPS. The site uses bundled presets if the service is offline.
 
 ## ROM hacking
 
