@@ -1,0 +1,225 @@
+@page "/manage-presets"
+@using System.IO
+@using System.Net
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+<div class="framed-content clearfix preset-manager">
+    <h2>Manage presets</h2>
+    <a href="Randomize">Return to the randomizer</a>
+    <p role="status">@message</p>
+    @if (readOnly)
+    {
+        <p>Preset management is unavailable. The server requires Discord sign-in and at least one allowed role.</p>
+    }
+    else if (session == null && busy)
+    {
+        <p>Checking preset session…</p>
+    }
+    else if (session == null)
+    {
+        <a class="styled-button" href="/api/presets/login" @onclick="Login" @onclick:preventDefault>Sign in with Discord</a>
+    }
+    else
+    {
+        <p>Discord ID @session.Id <button disabled="@busy" @onclick="Logout">Sign out</button></p>
+    }
+    @if (entries != null)
+    {
+        <fieldset disabled="@busy">
+            <legend>Publish JSON</legend>
+            <label>Destination
+                <select @bind="scope">
+                    <option value="starter">Getting Started</option>
+                    <option value="events">Events</option>
+                </select>
+            </label>
+            <InputFile accept=".json" OnChange="SelectFile" />
+            <button disabled="@(upload == null)" @onclick="Publish">Upload or replace</button>
+            <p>The preset’s <code>Name</code> must match its filename without <code>.json</code>.
+                Spaces and underscores are interchangeable. Capitalization must match.
+                Renaming a preset updates <code>Name</code>.</p>
+            <p>Upload event presets first, then publish current_events.json to list them.
+                Unpublish a scheduled event before renaming or archiving its file.</p>
+        </fieldset>
+        <h3>Current files</h3>
+        @foreach (var entry in entries.Where(e => e.Version == null))
+        {
+            <div class="file-row" @key="entry">
+                <strong>@Label(entry)</strong>
+                <span>@(entry.Published ? "Published" : "Unlisted")</span>
+                <a href="@PathFor(entry)" download="@entry.File">Download</a>
+                @if (entry.File != "current_events.json")
+                {
+                    if (entry.Scope == "starter" || !entry.Published)
+                    {
+                        <button disabled="@busy" @onclick='() => Change(entry, "rename")'>Rename</button>
+                        <button disabled="@busy" @onclick='() => Change(entry, "archive")'>Archive</button>
+                    }
+                    if (entry.Published)
+                    {
+                        <button disabled="@busy" @onclick='() => Change(entry, "unpublish")'>Unpublish</button>
+                    }
+                }
+            </div>
+        }
+        <h3>Previous versions and archives</h3>
+        <p>Restore a schedule to relist its events. Restoring a version saves the current file in history.</p>
+        @foreach (var entry in entries.Where(e => e.Version != null))
+        {
+            <div class="file-row" @key="entry">
+                <strong>@Label(entry)</strong>
+                <span>@VersionLabel(entry.Version)</span>
+                <a href="@(PathFor(entry) + "?version=" + entry.Version)" download="@entry.File">Download</a>
+                <button disabled="@busy" @onclick='() => Change(entry, "restore")'>Restore</button>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    record Session(string Id, string Token, Entry[] Entries);
+    record Entry(string Scope, string File, string Version, bool Published);
+    const string Api = "/api/presets";
+    Session session;
+    Entry[] entries => session?.Entries;
+    IBrowserFile upload;
+    string scope = "starter";
+    string message;
+    bool busy;
+    bool readOnly;
+
+    static string PathFor(Entry entry) => $"{Api}/manage/{entry.Scope}/{Uri.EscapeDataString(entry.File)}";
+    static string Label(Entry entry) => (entry.Scope == "events" ? "events/" : "") + entry.File;
+    static string VersionLabel(string version) =>
+        $"{version[..4]}-{version[4..6]}-{version[6..8]} {version[9..11]}:{version[11..13]}:{version[13..15]} UTC · {version.Split('-')[1]}";
+
+    void Login() => Navigation.NavigateTo(Api + "/login", forceLoad: true);
+
+    protected override Task OnInitializedAsync() => Run(async () =>
+    {
+        // Direct visits and cached SPA navigation must use the same origin as the sign-in cookie.
+        if (Uri.TryCreate(Configuration["PresetManagementUrl"], UriKind.Absolute, out var target)
+            && target.Authority != new Uri(Navigation.BaseUri).Authority)
+        {
+            Navigation.NavigateTo(target.AbsoluteUri, forceLoad: true, replace: true);
+            return;
+        }
+        using var response = await Http.GetAsync(Api + "/session?include=entries");
+        if (response.StatusCode == HttpStatusCode.ServiceUnavailable)
+        {
+            readOnly = true;
+            return;
+        }
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            if (Navigation.Uri.Contains("login=unavailable"))
+                message = "Discord is temporarily unavailable. Wait a moment, then sign in again.";
+            else if (Navigation.Uri.Contains("login=failed"))
+                message = "Discord sign-in failed. Check that you belong to the configured server and have an allowed role.";
+            else if (response.Headers.TryGetValues("X-Preset-Session", out var reasons) && reasons.Contains("expired"))
+                message = "Your preset session expired. Sign in again.";
+            return;
+        }
+        response.EnsureSuccessStatusCode();
+        session = await response.Content.ReadFromJsonAsync<Session>();
+        // Older services return the file list only from /manage.
+        if (entries == null) await Refresh();
+    });
+
+    async Task Refresh()
+    {
+        using var response = await Http.GetAsync(Api + "/manage");
+        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            session = null;
+            message = "Access denied or session expired. Sign in again.";
+            return;
+        }
+        response.EnsureSuccessStatusCode();
+        session = session with { Entries = await response.Content.ReadFromJsonAsync<Entry[]>() };
+    }
+
+    async Task Run(Func<Task> work)
+    {
+        busy = true;
+        message = "";
+        try { await work(); }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or IOException or TaskCanceledException)
+        {
+            message = "Could not complete the request. Check the preset service and reload the page.";
+        }
+        finally { busy = false; }
+    }
+
+    Task Logout() => Run(() => Send(HttpMethod.Post, Api + "/logout"));
+
+    void SelectFile(InputFileChangeEventArgs args)
+    {
+        upload = args.File;
+        if (upload.Name == "current_events.json") scope = "events";
+    }
+
+    Task Publish() => Run(async () =>
+    {
+        if (upload.Size is 0 or > 131072 || !upload.Name.EndsWith(".json") || upload.Name.Contains('/') || upload.Name.Contains('\\'))
+        {
+            message = "Select a JSON file up to 128 KiB.";
+            return;
+        }
+        var target = new Entry(scope, upload.Name, null, false);
+        if (entries.Any(e => e.Scope == scope && e.File == upload.Name && e.Version == null)
+            && !await JS.InvokeAsync<bool>("confirm", $"Replace {Label(target)}?")) return;
+        using var body = new StreamContent(upload.OpenReadStream(131072));
+        body.Headers.ContentType = new("application/json");
+        await Send(HttpMethod.Put, PathFor(target), body);
+    });
+
+    Task Change(Entry entry, string action) => Run(async () =>
+    {
+        var argument = entry.Version;
+        if (action == "rename")
+        {
+            argument = await JS.InvokeAsync<string>("prompt", "New filename including .json", entry.File);
+            if (string.IsNullOrWhiteSpace(argument) || argument == entry.File) return;
+        }
+        else if (!await JS.InvokeAsync<bool>("confirm", $"Confirm {action} for {Label(entry)}?")) return;
+        var url = PathFor(entry) + "?action=" + action;
+        if (argument != null) url += "&argument=" + Uri.EscapeDataString(argument);
+        await Send(HttpMethod.Post, url);
+    });
+
+    async Task Send(HttpMethod method, string url, HttpContent body = null)
+    {
+        using var request = new HttpRequestMessage(method, url) { Content = body };
+        request.Headers.Add("X-CSRF-Token", session.Token);
+        if (!url.EndsWith("/logout")) request.Headers.Add("Prefer", "return=representation");
+        using var response = await Http.SendAsync(request);
+        if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            session = null;
+            message = "Access denied or session expired. Sign in again.";
+        }
+        else if (response.StatusCode == HttpStatusCode.BadRequest)
+            message = (await response.Content.ReadAsStringAsync()).Trim('"');
+        else if (response.StatusCode == HttpStatusCode.OK)
+        {
+            session = session with { Entries = await response.Content.ReadFromJsonAsync<Entry[]>() };
+            message = "Changes saved.";
+        }
+        else if (response.StatusCode != HttpStatusCode.NoContent)
+            message = $"Request failed (HTTP {(int)response.StatusCode}).";
+        else if (url.EndsWith("/logout"))
+        {
+            session = null;
+        }
+        else
+        {
+            await Refresh();
+            if (entries != null) message = "Changes saved.";
+        }
+    }
+}
