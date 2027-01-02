@@ -2,6 +2,7 @@
 @using System.IO
 @using System.Net
 @using System.Net.Http.Json
+@using Microsoft.AspNetCore.Components.WebAssembly.Http
 @inject HttpClient Http
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
@@ -11,9 +12,13 @@
     <h2>Manage presets</h2>
     <a href="Randomize">Return to the randomizer</a>
     <p role="status">@message</p>
-    @if (readOnly)
+    @if (locked)
     {
-        <p>Preset management is unavailable. The server requires Discord sign-in and at least one allowed role.</p>
+        <p>This release’s presets are locked. <a href="@LatestManager">Manage presets for the current release</a></p>
+    }
+    else if (readOnly)
+    {
+        <p>Preset management is unavailable on this site.</p>
     }
     else if (session == null && busy)
     {
@@ -21,7 +26,7 @@
     }
     else if (session == null)
     {
-        <a class="styled-button" href="/api/presets/login" @onclick="Login" @onclick:preventDefault>Sign in with Discord</a>
+        <a class="styled-button" href="@(Api + "/login")" @onclick="Login" @onclick:preventDefault>Sign in with Discord</a>
     }
     else
     {
@@ -82,7 +87,8 @@
 @code {
     record Session(string Id, string Token, Entry[] Entries);
     record Entry(string Scope, string File, string Version, bool Published);
-    const string Api = "/api/presets";
+    string Api => Configuration["PresetServiceUrl"]?.TrimEnd('/');
+    string LatestManager => new Uri(Navigation.ToAbsoluteUri(Api), "/manage-presets").AbsoluteUri;
     Session session;
     Entry[] entries => session?.Entries;
     IBrowserFile upload;
@@ -90,24 +96,37 @@
     string message;
     bool busy;
     bool readOnly;
+    bool locked;
 
-    static string PathFor(Entry entry) => $"{Api}/manage/{entry.Scope}/{Uri.EscapeDataString(entry.File)}";
+    string PathFor(Entry entry) => $"{Api}/manage/{entry.Scope}/{Uri.EscapeDataString(entry.File)}";
     static string Label(Entry entry) => (entry.Scope == "events" ? "events/" : "") + entry.File;
     static string VersionLabel(string version) =>
         $"{version[..4]}-{version[4..6]}-{version[6..8]} {version[9..11]}:{version[11..13]}:{version[13..15]} UTC · {version.Split('-')[1]}";
 
     void Login() => Navigation.NavigateTo(Api + "/login", forceLoad: true);
 
+    async Task<HttpResponseMessage> Request(HttpRequestMessage request)
+    {
+        request.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
+        var response = await Http.SendAsync(request);
+        if (response.StatusCode == HttpStatusCode.Locked)
+        {
+            locked = true;
+            session = null;
+        }
+        return response;
+    }
+
     protected override Task OnInitializedAsync() => Run(async () =>
     {
-        // Direct visits and cached SPA navigation must use the same origin as the sign-in cookie.
-        if (Uri.TryCreate(Configuration["PresetManagementUrl"], UriKind.Absolute, out var target)
-            && target.Authority != new Uri(Navigation.BaseUri).Authority)
+        if (string.IsNullOrEmpty(Api))
         {
-            Navigation.NavigateTo(target.AbsoluteUri, forceLoad: true, replace: true);
+            readOnly = true;
             return;
         }
-        using var response = await Http.GetAsync(Api + "/session?include=entries");
+        using var request = new HttpRequestMessage(HttpMethod.Get, Api + "/session?include=entries");
+        using var response = await Request(request);
+        if (locked) return;
         if (response.StatusCode == HttpStatusCode.ServiceUnavailable)
         {
             readOnly = true;
@@ -131,7 +150,9 @@
 
     async Task Refresh()
     {
-        using var response = await Http.GetAsync(Api + "/manage");
+        using var request = new HttpRequestMessage(HttpMethod.Get, Api + "/manage");
+        using var response = await Request(request);
+        if (locked) return;
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {
             session = null;
@@ -196,7 +217,8 @@
         using var request = new HttpRequestMessage(method, url) { Content = body };
         request.Headers.Add("X-CSRF-Token", session.Token);
         if (!url.EndsWith("/logout")) request.Headers.Add("Prefer", "return=representation");
-        using var response = await Http.SendAsync(request);
+        using var response = await Request(request);
+        if (locked) return;
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {
             session = null;
