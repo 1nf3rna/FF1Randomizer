@@ -16,12 +16,17 @@ jobs:
     steps:
       - checkout
       - run:
-          name: publish
+          name: Publish Blazor site with preset management
           command: .circleci/build.sh
       - persist_to_workspace:
           root: ~/ff1randomizer/FF1Blazorizer/output
           paths:
-            - wwwroot      
+            - wwwroot
+            - functions
+            - lib
+            - netlify.toml
+            - package.json
+            - package-lock.json
 
   deploy:
     <<: *defaults
@@ -44,6 +49,4 @@ workflows:
       - hold:
           type: approval
       - deploy:
-          requires:
-            - hold
-            - build
+          requires: [hold, build]
