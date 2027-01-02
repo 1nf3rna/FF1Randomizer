@@ -3,6 +3,7 @@
     "branchConfig": [
         {
             "branch": "master",
+            "presetOrigin": "https://finalfantasyrandomizer.com",
             "longName": "FFRandomizer",
             "shortName": "FFR",
             "themeColor": "#221d11",
@@ -14,6 +15,7 @@
         },
         {
             "branch": "dev",
+            "presetOrigin": "https://beta.finalfantasyrandomizer.com",
             "longName": "FFRandomizer",
             "shortName": "FFR β",
             "themeColor": "#111122",
@@ -25,6 +27,7 @@
         },
         {
             "branch": "default",
+            "presetOrigin": "",
             "longName": "FFRandomizer - PR",
             "shortName": "FFR PR",
             "themeColor": "#221119",
