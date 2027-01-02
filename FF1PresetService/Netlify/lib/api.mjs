@@ -1,4 +1,4 @@
-import { catalog, check, entries, loadFiles, manage } from './catalog.mjs';
+import { check, entries, loadFiles, manage, publishedCatalog } from './catalog.mjs';
 import { discord } from './discord.mjs';
 
 const endpoint = /^\/api\/presets(?:\/releases\/(\d+-\d+-\d+|beta-[0-9a-f]{8}))?(\/.*)?$/;
@@ -8,7 +8,7 @@ async function snapshot(store, version) {
     const current = await store.getWithMetadata('active', { type: 'json' });
     check(current?.etag && current.data.release === version, 'Release is not active.', 503);
     check(!current.data.locked, 'Release is locked.', 423);
-    const loaded = loadFiles(current.data.files);
+    const loaded = loadFiles(current.data.files, current.data.repairs);
     current.data.files = loaded.files;
     current.skipped = loaded.skipped;
     current.originalSchedule = loaded.originalSchedule;
@@ -45,7 +45,7 @@ async function readCatalog(store, version, active, revisions) {
     headers['X-Preset-Revision'] = record.etag;
     if (locked) headers['X-Preset-Locked'] = 'true';
     // A versioned archive contains only the published files, already filtered at retirement.
-    const files = locked && version ? record.data : catalog(loadFiles(record.data.files).files);
+    const files = locked && version ? record.data : publishedCatalog(record.data);
     return Response.json(files, { headers });
 }
 

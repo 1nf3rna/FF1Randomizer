@@ -70,11 +70,11 @@ function withoutEvents(schedule, excluded) {
 }
 
 // Keep skipped records separate so an unrelated edit cannot delete them.
-export function loadFiles(stored) {
+export function loadFiles(stored, repairs = {}) {
     const files = { ...stored };
     const skipped = {};
     for (const [key, data] of Object.entries(stored)) {
-        if (key === manifest || hasName(data)) continue;
+        if (key === manifest || hasName(data) || repairs[key]) continue;
         skipped[key] = data;
         delete files[key];
     }
@@ -88,9 +88,35 @@ function validatePreset(data, rules) {
     check(hasName(data), 'Expected a nonempty Name string.');
     check(fields(data, ['Name', 'Description', 'Flags']) &&
         (!('Description' in data) || (typeof data.Description === 'string' && data.Description.length <= 4096)) &&
-        fields(data.Flags, Object.keys(rules)) && Object.keys(data.Flags).length, 'Invalid preset fields.');
-    for (const [name, value] of Object.entries(data.Flags))
+        data.Flags && typeof data.Flags === 'object' && !Array.isArray(data.Flags) &&
+        Object.keys(data.Flags).length, 'Invalid preset fields.');
+    for (const [name, value] of Object.entries(data.Flags)) {
+        check(Object.hasOwn(rules, name), 'Unknown flag ' + name);
         check(validFlag(name, value, rules[name]), 'Invalid flag value for ' + name);
+    }
+}
+
+// Recheck each release against its own flag definitions. Never rewrite the source JSON.
+export async function migrationIssues(files, rules) {
+    const repairs = {};
+    for (const [key, data] of Object.entries(files)) {
+        if (key === manifest) continue;
+        try {
+            validatePreset(data, rules);
+        } catch (error) {
+            if (!(error instanceof Response) || error.status !== 400) throw error;
+            repairs[key] = await error.text();
+        }
+    }
+    return repairs;
+}
+
+// Filter only the playable copy. The manager keeps every schedule reference,
+// so replacing a broken event puts it back in its original group and position.
+export function publishedCatalog({ files, repairs = {} }) {
+    const playable = { ...files };
+    for (const key of Object.keys(repairs)) delete playable[key];
+    return catalog(loadFiles(playable).files);
 }
 
 export function catalog(files, unavailable) {
@@ -122,15 +148,19 @@ function entry(key, published, version = null) {
     return { scope, file, published, version };
 }
 
-export function entries({ files, history }) {
-    const visible = catalog(files);
-    return [...Object.keys(files).sort().map(k => entry(k, !!visible[k])), ...history];
+export function entries({ files, history, repairs = {} }) {
+    const listed = catalog(files);
+    const current = Object.keys(files).sort().map(key => {
+        if (!repairs[key]) return entry(key, !!listed[key]);
+        return { ...entry(key, false), issue: repairs[key], scheduled: key.startsWith('events/') && !!listed[key] };
+    });
+    return [...current, ...history];
 }
 
 // Commit the entire index with one conditional write. Immutable history objects
 // referenced by the index must already exist before the new catalog is visible.
 export async function manage(req, store, snapshot, rules, route) {
-    const { files, history, release } = snapshot.data;
+    const { files, history, release, repairs = {} } = snapshot.data;
     const historyPrefix = 'history/' + release + '/';
     const { searchParams } = new URL(req.url);
     if (route === '/manage' && req.method === 'GET') return Response.json(entries(snapshot.data));
@@ -162,6 +192,7 @@ export async function manage(req, store, snapshot, rules, route) {
         const data = action === 'upload' ? await upload(req) : await previous(arg);
         if (key !== manifest) validatePreset(data, rules);
         files[key] = data;
+        delete repairs[key];
     } else if (action === 'unpublish' && scope === 'events') {
         check(catalog(files)[key], 'Event already unlisted.');
         key = manifest;
@@ -173,8 +204,10 @@ export async function manage(req, store, snapshot, rules, route) {
             const target = scope === 'events' ? 'events/' + arg : arg;
             check(!files[target] && !snapshot.skipped[target], 'Name already in use.');
             files[target] = old;
+            if (repairs[key]) repairs[target] = repairs[key];
         }
         delete files[key];
+        delete repairs[key];
     }
     catalog(files);
     if (old) {
@@ -185,7 +218,7 @@ export async function manage(req, store, snapshot, rules, route) {
     }
     const stored = { ...snapshot.skipped, ...files };
     if (key !== manifest) stored[manifest] = snapshot.originalSchedule;
-    const result = await store.setJSON('active', { release, files: stored, history }, { onlyIfMatch: snapshot.etag });
+    const result = await store.setJSON('active', { release, files: stored, history, repairs }, { onlyIfMatch: snapshot.etag });
     check(result.modified, 'Another maintainer updated the catalog. Reload before retrying.', 409);
     if (req.headers.get('Prefer') === 'return=representation') return Response.json(entries(snapshot.data));
     return new Response(null, { status: 204 });
