@@ -26,7 +26,7 @@ The private CircleCI seed directory is `~/ff1randomizer/FF1PresetService/data/pr
 
 ## Local .NET startup
 
-From the repository root, seed the private data directory **once**. Skip this step if the directory already contains your live catalog.
+From the repository root, seed the private data directory **once**. Skip this step if the directory already contains your live catalog. The .NET service logs and skips presets that are missing a `Name` string at startup. It leaves those files on disk. The loaded schedule omits unavailable events and any groups left empty. Upload a corrected preset under the same filename or fix the file on disk and restart.
 
 ```sh
 mkdir -p "$HOME/ff1randomizer/FF1PresetService/data"
@@ -111,7 +111,8 @@ If Discord rate limits the sign-in role check and specifies a wait of up to thre
 
 ## Publishing
 
-- Upload a JSON export to Getting Started. The filename supplies the display name, with underscores shown as spaces. Use a nonempty `Flags` object and optional `Name` and `Description` strings. Files must be UTF-8 JSON up to 128 KiB. The server checks writable flag names, types, enum values, ranges and steps against FF1Lib. Embedded resource packs and replacement maps are excluded. The bundled `default.json` stays fixed.
+- The preset’s `Name` is a required nonempty string independent of the filename. For example, `2027_Duck_Derby_Week_1.json` can contain `"Name": "Week 1"`. Uploads, restores and file renames preserve the supplied name. The event schedule still references exact filenames.
+- Use a nonempty `Flags` object and an optional `Description` string. Files must be UTF-8 JSON up to 128 KiB. The server checks writable flag names, types, enum values, ranges and steps against FF1Lib. Embedded resource packs and replacement maps are excluded. The bundled `default.json` stays fixed.
 - Upload event files to Events, then download, edit and upload [current_events.json](../FF1Blazorizer/wwwroot/presets/events/current_events.json). The schedule lists current groups in array order followed by weekly and monthly entries under Asyncs. Empty sections use `[]`. References are exact leaf filenames, must exist and cannot repeat. A failed upload leaves the catalog unchanged.
 - Unpublishing an event removes its schedule entry and keeps its file unlisted. Rename or archive it while unlisted. To relist it, upload or restore a schedule that references it. Restore any missing files before restoring a schedule.
 - Unpublishing a starter or archiving a file moves it to private history with the corresponding status. Replacing, renaming and restoring also preserve the previous content. History downloads and restores use the original filename. Restoring a renamed file leaves its new name intact. History is retained until the operator removes it, so monitor disk usage.
