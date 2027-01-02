@@ -78,17 +78,67 @@ async function loadLocalPreset(preset) {
     return presets[preset];
 }
 
-async function computePreset(preset) {
-        const result = await fetch('presets/' + preset + '.json');
-        const overrides = await result.json();
+// One snapshot keeps the event schedule and its presets in sync during updates.
+let livePresets = null;
 
-        if (preset !== 'default') {
-                const defaultResult = await fetch('presets/default.json');
-                const basic = await defaultResult.json();
-                overrides.Flags = Object.assign(basic.Flags, overrides.Flags);
+async function loadPresetCatalog(url, selectedFile) {
+    if (url) {
+        try {
+            const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+            if (!response.ok) throw new Error(response.status);
+            const files = await response.json();
+            const catalog = presetCatalog(Object.keys(files), files['events/current_events.json']);
+            const selectionChanged = !!selectedFile &&
+                JSON.stringify(livePresets?.[selectedFile]) !== JSON.stringify(files[selectedFile]);
+            livePresets = files;
+            return { ...catalog, selectionChanged, revision: response.headers.get('X-Preset-Revision') };
+        } catch (error) {
+            console.warn('Using bundled presets', error);
         }
-        document.querySelector('#presetNameInput').value = overrides.Name;
-        return JSON.stringify(overrides);
+    }
+
+    // Blazor generates this list from wwwroot for both development and publication.
+    await import('../service-worker-assets.js');
+    const names = self.assetsManifest.assets.map(asset => asset.url)
+        .filter(url => url.startsWith('presets/')).map(url => url.slice('presets/'.length));
+    const schedule = await (await fetch('presets/events/current_events.json')).json();
+    livePresets = null;
+    return { ...presetCatalog(names, schedule), offline: !!url };
+}
+
+// Subscribe after loading. The first revision also covers changes during the initial request.
+function watchPresets(url, listener) {
+    const source = new EventSource(url.replace(/\/$/, '') + '/revisions');
+    let updates = Promise.resolve();
+    source.onmessage = event => {
+        updates = updates.then(() => listener.invokeMethodAsync('CatalogChanged', event.data))
+            .catch(error => console.warn('Preset update failed', error));
+    };
+    return { close: () => source.close() };
+}
+
+function presetCatalog(names, schedule) {
+    const presets = names.filter(name => !name.includes('/') && name.endsWith('.json') && name !== 'default.json')
+        .sort((a, b) => a.localeCompare(b));
+    const eventFiles = files => files.filter(file => !file.includes('/') && names.includes('events/' + file));
+    const groups = schedule.current.map(group => ({ name: group.name, files: eventFiles(group.files) }))
+        .filter(group => group.files.length);
+    return { presets, groups, weekly: eventFiles(schedule.weekly), monthly: eventFiles(schedule.monthly) };
+}
+
+async function computePreset(file) {
+    const basic = await (await fetch('presets/default.json')).json();
+    if (file === 'default') return JSON.stringify(basic);
+
+    const preset = livePresets ? livePresets[file] :
+        await (await fetch('presets/' + file.split('/').map(encodeURIComponent).join('/'))).json();
+    if (!preset?.Flags || typeof preset.Name !== 'string' || !preset.Name.trim())
+        throw new Error('Invalid preset');
+    return JSON.stringify({
+        Name: preset.Name,
+        Description: preset.Description,
+        Flags: { ...basic.Flags, ...preset.Flags }
+    });
 }
 
 async function downloadFile(filename, encoded) {
@@ -132,6 +182,8 @@ function getScreenRightEdge() {
 
 let newWorker;
 Blazor.start({}).then(() => {
+        // The stable management site must not install the versioned game's worker or update prompt.
+        if (location.pathname.replace(/\/$/, '') === '/manage-presets') return;
         if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('/service-worker.js').then(reg => {
                         console.debug('service worker registered');
@@ -149,6 +201,7 @@ Blazor.start({}).then(() => {
         }
 
 
+    if (!location.hostname.endsWith("finalfantasyrandomizer.com")) return;
     var oReq = new XMLHttpRequest();
     oReq.responseType = 'text';
 
