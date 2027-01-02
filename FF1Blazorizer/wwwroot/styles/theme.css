@@ -148,7 +148,7 @@ border-image: url(../images/site-border-tabs.png) 4;
 }
 
 
-a.styled-button {
+a.styled-button, .preset-catalog button.styled-button {
     background-color: #0081db;
     border: 1px solid #ffffff;
     border-radius: 2px;
@@ -177,14 +177,14 @@ a.styled-button.announcement {
     margin: 6px 0px 0px 0px;
 }
 
-a.styled-button:hover{
+a.styled-button:hover, .preset-catalog button.styled-button:hover{
 background-color: #005896;
 }
 a.disabled-button:hover{
 background-color: #3d3d3d;
 }
 
-a.styled-button.clicked {
+a.styled-button.clicked, .preset-catalog button.clicked {
     background-color: #005896;
 }
 
