@@ -10,7 +10,7 @@ The approved CircleCI workflow builds the Blazor site, runs the .NET service tes
 | `dev`          | [Beta](https://beta.finalfantasyrandomizer.com/manage-presets)  | `https://beta.finalfantasyrandomizer.com/api/presets/callback` |
 | Other branches | Static preview with bundled presets                             | None                                                           |
 
-The management UI and API deploy together to the stable Netlify site for each environment. The versioned builds read the public catalog from the corresponding `presetOrigin` in [the branch config](../.circleci/configs/config.json). The stable site's landing page still redirects players to the versioned site. Only the stable deploy includes the function. Production and beta use independent stores.
+The management UI and API deploy together to the stable Netlify site for each environment. The versioned builds read the public catalog from the corresponding `presetOrigin` in [the branch config](../.circleci/configs/config.json). CircleCI sets `GameSiteUrl` so the manager’s navigation links open the corresponding versioned site. Only the stable deploy includes the function. Production and beta use independent stores.
 
 ### Configure each stable Netlify site once
 
@@ -47,7 +47,7 @@ Open [Manage presets](http://localhost:5080/manage-presets). Register exactly `h
 
 The service reads the management UI from the sibling `FF1Blazorizer/output/wwwroot` folder. If you publish elsewhere, set `BlazorWebRoot` to the absolute path of the public Blazor `wwwroot` directory. Keep the server configuration, secrets and writable presets outside it.
 
-The optional Python server on port 8000 serves the game. The local debug build forwards management navigation to port 5080, where the UI, session, sign-in, callback, downloads and edits share one origin. A 401 from `/api/presets/session` is expected before sign-in. Missing Discord settings leave the catalog read-only.
+Run the [game site on port 8000](../README.md#developing-on-linux) alongside the service. The management page, sign-in, callback, downloads and edits stay on port 5080. Links from management to Randomize, About and What's New open the game site on port 8000, including in new tabs. The local service redirects old game links on port 5080 to port 8000 with their query strings intact. A 401 from `/api/presets/session` is expected before sign-in. Missing Discord settings leave the catalog read-only.
 
 ## Alternative self-hosted .NET setup
 
