@@ -24,6 +24,7 @@ async function onInstall(event) {
         .filter(asset => offlineAssetsInclude.some(pattern => pattern.test(asset.url)))
         .filter(asset => !offlineAssetsExclude.some(pattern => pattern.test(asset.url)))
         .map(asset => new Request(asset.url, { integrity: asset.hash }));
+    assetsRequests.push(new Request('service-worker-assets.js'));
     await caches.open(cacheName).then(cache => cache.addAll(assetsRequests));
 }
 
@@ -38,6 +39,7 @@ async function onActivate(event) {
 }
 
 async function onFetch(event) {
+    if (new URL(event.request.url).pathname.startsWith("/api/presets")) return fetch(event.request);
     let cachedResponse = null;
     if (event.request.method === 'GET') {
         // For all navigation requests, try to serve index.html from cache
